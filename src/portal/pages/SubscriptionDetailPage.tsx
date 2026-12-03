@@ -1592,15 +1592,12 @@ const SubscriptionDetailPage: React.FC = () => {
     addresses.find((address) => getAddressId(address) === selectedAddressId) ||
     null;
 
-  const isSelectedAddressCurrent = addresses.some(
-    (address) =>
-      getAddressId(address) === selectedAddressId &&
-      addressMatchesSubscription(
-        address,
-        subscription.pendingChanges?.deliveryAddress ||
-          subscription.deliveryAddress,
-      ),
-  );
+  const effectiveDeliveryAddress = subscription.pendingChanges?.deliveryAddress ||
+    subscription.deliveryAddress;
+  const isSelectedAddressCurrent = selectedSavedAddress !== null &&
+    addressMatchesSubscription(selectedSavedAddress, effectiveDeliveryAddress) &&
+    (selectedSavedAddress.deliveryInstructions || "") ===
+      (effectiveDeliveryAddress?.deliveryInstructions || "");
 
   const currentDayIndexes = normalizeDayIndexes(
     Array.isArray(subscription.preferredDeliveryDays) &&
