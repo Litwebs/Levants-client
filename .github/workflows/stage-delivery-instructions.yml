@@ -1,0 +1,123 @@
+name: Verify and stage delivery instructions storefront
+on:
+  push:
+    branches: [ops/build-delivery-instructions-20261203]
+    paths: [".github/workflows/stage-delivery-instructions.yml"]
+permissions:
+  contents: write
+  pages: read
+jobs:
+  verify-and-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RELEASE_SHA: 86ff0d40a9ab30bd30ca30649502fb54cde4e783
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 86ff0d40a9ab30bd30ca30649502fb54cde4e783
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify editing and clearing notes through the storefront
+        run: |
+          cat > tests/browser/notes-release-check.spec.ts <<'LEVANTS_SPEC'
+          import { expect, test, type Page } from "@playwright/test";
+          
+          const address = { _id: "address-1", line1: "1 Dairy Lane", city: "Bradford", postcode: "BD5 0AL", country: "United Kingdom", isDefault: true };
+          const item = { _id: "item-1", product: "milk", variant: "milk-v", name: "Whole milk", sku: "MILK", quantity: 1, unitPrice: 2 };
+          const subscription = { _id: "subscription-1", subscriptionNumber: "SUB-100", status: "active", frequency: "weekly", preferredDeliveryDay: 1, preferredDeliveryDays: [1], upcomingDeliveryDate: "2035-05-07T08:00:00.000Z", nextDeliveryDate: "2035-05-07T08:00:00.000Z", deliveryAddress: address, items: [item], customerVersion: 1, createdAt: "2026-01-01T12:00:00.000Z", updatedAt: "2026-01-01T12:00:00.000Z" };
+          const delivery = { _id: "delivery-1", scheduledDate: "2035-05-07T08:00:00.000Z", status: "scheduled", cutoffAt: "2035-05-05T18:00:00.000Z", isPastCutoff: false, addOns: [] };
+          const order = { _id: "order-1", customer: "tour-customer", orderId: "ORD-100", status: "paid", stripePaymentIntentId: "pi_tour_fixture", amountPaid: 3, deliveryStatus: "ordered", total: 3, subtotal: 2, deliveryFee: 1, items: [{ name: "Whole milk", sku: "MILK", price: 2, quantity: 1, subtotal: 2 }], deliveryAddress: address, createdAt: "2026-01-01T12:00:00.000Z", updatedAt: "2026-01-01T12:00:00.000Z", paidAt: "2026-01-01T12:00:00.000Z" };
+          const product = { id: "milk", name: "Whole milk", category: "Dairy", description: "Fresh milk", galleryImages: [], thumbnailImage: null, isActive: true, variants: [{ id: "milk-v", name: "1 litre", sku: "MILK", price: 2, currency: "GBP", stockQuantity: 100, availableStock: 100, isSubscriptionEligible: true }], pricing: { min: 2, max: 2, currency: "GBP" } };
+          const meta = { page: 1, pageSize: 20, total: 1, totalPages: 1 };
+          
+          async function api(page: Page, options: { status?: string; empty?: boolean; customerId?: string; toursEnabled?: boolean; savedNote?: string; previousNote?: string } = {}) {
+            await page.addInitScript(enabled => localStorage.setItem("levants:portalToursEnabled", String(enabled)), options.toursEnabled !== false);
+            const writes: string[] = [];
+            let currentNote = options.previousNote;
+            await page.route("**/api/**", async route => {
+              const request = route.request();
+              const pathname = new URL(request.url()).pathname;
+              if (!pathname.startsWith("/api/")) return route.continue();
+              const path = pathname.slice(4);
+              const reply = (data: unknown) => route.fulfill({ json: { success: true, data, meta } });
+              if (path === "/portal/auth/me") return reply({ customer: { _id: options.customerId || "tour-customer", firstName: "Tour", lastName: "Customer", email: "tour@example.com", emailVerifiedAt: "2026-01-01", themePreference: "light", creditBalance: 500 } });
+              // The existing Payments page prepares Stripe on load. This is not a tour action.
+              if (path.endsWith("/setup-intent")) return route.fulfill({ status: 503, json: { success: false, message: "Secure form unavailable in this fixture" } });
+              // Pricing preview is a read-only POST; it does not create a subscription.
+              if (request.method() === "POST" && path === "/portal/subscriptions/preview") {
+                const body = request.postDataJSON();
+                const lines = body.deliveryDayPlans?.flatMap((plan: { items: Array<{ quantity: number }> }) => plan.items) || body.items || [];
+                const productsMinor = lines.reduce((sum: number, line: { quantity: number }) => sum + 200 * Number(line.quantity || 0), 0);
+                const deliveryMinor = 100 * Math.max(1, body.frequency === "weekly" ? body.preferredDeliveryDays?.length || 1 : 1);
+                return reply({ quote: { productsMinor, deliveryMinor, discountMinor: 0,
+                  firstChargeMinor: productsMinor + deliveryMinor, renewalMinor: productsMinor + deliveryMinor,
+                  percentOff: 0, eligible: false, quoteToken: "tour-read-only-preview",
+                  nextPaymentDate: "2035-05-14T08:00:00.000Z", firstDeliveryDate: delivery.scheduledDate } });
+              }
+              if (request.method() !== "GET" && path === "/portal/subscriptions/subscription-1") {
+                const body = request.postDataJSON();
+                expect(body.deliveryAddressId).toBe(address._id);
+                expect(body.preferredDeliveryDays).toEqual([1]);
+                writes.push(path);
+                currentNote = options.savedNote;
+                return reply({ subscription: { ...subscription, deliveryAddress: { ...address, deliveryInstructions: currentNote } } });
+              }
+              if (request.method() !== "GET") { writes.push(`${request.method()} ${path}`); return route.fulfill({ status: 400, json: { success: false, message: "Tours must not mutate account data" } }); }
+              if (path === "/portal/addresses") return reply({ addresses: options.empty ? [] : [{ ...address, deliveryInstructions: options.savedNote }] });
+              if (path === "/portal/subscriptions/settings") return reply({ settings: { deliveryDays: [1, 4], cutoffDaysBefore: 2, cutoffTime: "18:00" } });
+              if (path === "/portal/subscriptions/prepared-draft") return reply({ draft: null });
+              if (path.endsWith("/deliveries")) return reply({ deliveries: [delivery], meta });
+              if (path === "/portal/subscriptions/subscription-1") return reply({ subscription: { ...subscription, status: options.status || "active", deliveryAddress: { ...address, deliveryInstructions: currentNote } }, cutoff: { isPastCutoff: false, cutoffAt: delivery.cutoffAt, cutoffDaysBefore: 2, cutoffTime: "18:00", deliveryDays: [1, 4] } });
+              if (path === "/portal/subscriptions") return reply({ subscriptions: options.empty ? [] : [{ ...subscription, status: options.status || "active" }], meta });
+              if (path === "/portal/orders") return reply({ orders: options.empty ? [] : [order], meta });
+              if (path === "/portal/orders/order-1") return reply({ order });
+              if (path === "/portal/payments/payment-methods") return reply({ paymentMethods: [{ _id: "card-1", type: "card", lastFour: "4242", cardBrand: "visa", expiryMonth: 12, expiryYear: 2035, isDefault: true }, { _id: "card-2", type: "card", lastFour: "4444", cardBrand: "visa", expiryMonth: 12, expiryYear: 2035, isDefault: false }] });
+              if (path === "/portal/payments") return reply({ payments: [], meta });
+              if (path === "/portal/credits") return reply({ balance: 500, transactions: [] });
+              if (path === "/products") return reply({ items: [product] });
+              return reply({});
+            });
+            return writes;
+          }
+          
+          
+          for (const [previousNote, savedNote] of [["Porch", "Side gate"], ["Porch", ""]]) {
+            test(`saves notes-only address update from "${previousNote}" to "${savedNote}"`, async ({page}) => {
+              const writes = await api(page, { toursEnabled:false, previousNote, savedNote });
+              await page.goto("/portal/subscriptions/subscription-1");
+              await page.locator("#subscription-delivery-editor").count();
+              await page.locator('[data-tour="subscription-delivery-settings"]').getByRole("button",{name:"Edit",exact:true}).click();
+              const save = page.getByRole("button",{name:"Save delivery details"});
+              await expect(save).toBeEnabled();
+              await save.click();
+              await expect.poll(() => writes.length).toBe(1);
+              await expect(save).toBeDisabled();
+            });
+          }
+          LEVANTS_SPEC
+          npx playwright test --config playwright.config.ts tests/browser/notes-release-check.spec.ts
+      - name: Build and validate production assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          VITE_API_BASE_URL: https://api.levantsdairy.co.uk/api
+        run: |
+          npm run build
+          touch dist/.nojekyll
+          node scripts/prepare-production.mjs
+      - name: Stage verified assets
+        run: |
+          git fetch origin gh-pages
+          build_dir="$RUNNER_TEMP/production-pages"
+          git worktree add --detach "$build_dir" origin/gh-pages
+          rsync -a --delete --exclude=.git dist/ "$build_dir/"
+          git -C "$build_dir" add --all
+          git -C "$build_dir" add -f release.json
+          git -C "$build_dir" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Production delivery-instructions release $RELEASE_SHA"
+          git -C "$build_dir" push origin "HEAD:refs/heads/release/delivery-instructions-$RELEASE_SHA"
