@@ -8,7 +8,7 @@ permissions:
   pages: read
 jobs:
   verify-and-stage:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       RELEASE_SHA: 86ff0d40a9ab30bd30ca30649502fb54cde4e783
