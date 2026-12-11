@@ -5,6 +5,11 @@
     "message": "Address added"
   },
   {
+    "code": "ADDRESS_BOOK_BUSY",
+    "status": 409,
+    "message": "Your address book was being changed at the same time. Please try again."
+  },
+  {
     "code": "ADDRESS_BOOK_EMPTY",
     "status": 404,
     "message": "Address not found. No addresses exist on this account."

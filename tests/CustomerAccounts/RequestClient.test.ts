@@ -68,6 +68,17 @@ describe("expired sessions", () => {
     expect(calls).toHaveLength(2);
   });
 
+  it("carries on when another tab renewed a moment earlier, instead of signing out", async () => {
+    replies.push(
+      reply(401, { message: "Invalid or expired token" }),
+      reply(401, { success: false, message: "Session was just renewed in another tab", error: { code: "CUSTOMER_REFRESH_JUST_ROTATED" } }),
+      reply(200, { success: true, data: { ok: 2 } }),
+    );
+    const res = await api.get<{ data: { ok: number } }>("/portal/addresses");
+    expect(res.data.ok).toBe(2);
+    expect(calls).toHaveLength(3);
+  });
+
   it("shares one renewal between requests that expire together", async () => {
     let refreshes = 0;
     vi.stubGlobal("fetch", async (url: string) => {

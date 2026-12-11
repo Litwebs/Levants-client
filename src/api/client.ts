@@ -50,7 +50,10 @@ async function tryRefreshCustomerSession(): Promise<boolean> {
           Accept: 'application/json',
         },
       });
-      return response.ok;
+      if (response.ok) return true;
+      // Another tab renewed a moment ago; the shared cookies already hold its new session, so retry.
+      const body = await response.json().catch(() => null);
+      return body?.error?.code === 'CUSTOMER_REFRESH_JUST_ROTATED';
     } catch {
       return false;
     } finally {
