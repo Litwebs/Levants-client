@@ -228,8 +228,9 @@ describe("email change confirmation link", () => {
     expect(await screen.findByText("This confirmation link is invalid.")).toBeTruthy();
     expect(api.calls("POST", "/portal/auth/email-change/confirm")).toHaveLength(0);
   });
+});
 
-describe("odd cases", () => {
+describe("more registration and reset cases", () => {
   it("an invitation answered without details says it is invalid", async () => {
     signedOut();
     api.on("GET", "/portal/auth/invite/:token", ok({}));
@@ -264,5 +265,4 @@ describe("odd cases", () => {
     await app.user.click(screen.getByRole("button", { name: /reset|update|set/i }));
     await waitFor(async () => expect(await alertText()).toBe("Unable to reset password right now. Please try again."));
   });
-});
 });

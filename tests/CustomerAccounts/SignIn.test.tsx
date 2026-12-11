@@ -190,6 +190,7 @@ describe("guards", () => {
     await app.waitForPath("/login");
     expect(localStorage.getItem("portal-authenticated")).toBeNull();
   });
+});
 
 describe("sending a new code from sign-in", () => {
   it("shows why a new code could not be sent", async () => {
@@ -201,5 +202,4 @@ describe("sending a new code from sign-in", () => {
     await app.user.click(await screen.findByRole("button", { name: /resend/i }));
     await waitFor(async () => expect(await alertText()).toBe("Unable to resend code right now. Please try again."));
   });
-});
 });
