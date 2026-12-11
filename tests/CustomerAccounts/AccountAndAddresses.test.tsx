@@ -4,7 +4,7 @@
 
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
-import { installFakeApi, fail, invalid, ok } from "../support/fakeApi";
+import { installFakeApi, fail, invalid, NETWORK_DOWN, ok } from "../support/fakeApi";
 import { customer, endSession, renderStore, signedInAs } from "../support/renderStore";
 
 const api = installFakeApi();
@@ -117,6 +117,23 @@ describe("password", () => {
     expect(current.type).toBe("text");
     await app.user.click(screen.getByRole("button", { name: "Hide current password" }));
     expect(current.type).toBe("password");
+  });
+});
+
+describe("when the server cannot be reached", () => {
+  it("says so on saving the profile and changing the password", async () => {
+    signedInAs(customer());
+    const app = renderStore("/portal/account");
+    await waitFor(() => expect((screen.getByLabelText("First name") as HTMLInputElement).value).toBe("Casey"));
+    api.on("PATCH", "/portal/auth/me", NETWORK_DOWN);
+    await app.user.click(screen.getByRole("button", { name: "Save Changes" }));
+    expect(await screen.findByText("Unable to save profile right now. Please try again.")).toBeTruthy();
+    api.on("PATCH", "/portal/auth/password", NETWORK_DOWN);
+    await app.user.type(screen.getByLabelText("Current password"), "Milk-Round-77");
+    await app.user.type(screen.getByLabelText("New password"), PASSWORD);
+    await app.user.type(screen.getByLabelText("Confirm new password"), PASSWORD);
+    await app.user.click(screen.getByRole("button", { name: /update password|change password/i }));
+    expect(await screen.findByText("Unable to change password right now. Please try again.")).toBeTruthy();
   });
 });
 
@@ -234,5 +251,29 @@ describe("address book", () => {
     api.on("GET", "/portal/addresses", fail("INTERNAL_ERROR"));
     renderStore("/portal/addresses");
     expect(await screen.findByText("Something went wrong, please try again later.")).toBeTruthy();
+  });
+
+  it("edits an address with its saved details filled in", async () => {
+    const { app } = await openBook();
+    api.on("PATCH", "/portal/addresses/:addressId", (req) => ok({ address: work() && { ...work(), ...req.body } }, "Address updated"));
+    await app.user.click(screen.getAllByRole("button", { name: "Edit address" })[1]);
+    const line1 = screen.getByLabelText("Address line 1 *") as HTMLInputElement;
+    expect(line1.value).toBe("9 Office Road");
+    await app.user.clear(line1);
+    await app.user.type(line1, "10 Office Road");
+    await app.user.click(screen.getByRole("button", { name: "Save Address" }));
+    await waitFor(() => expect(api.calls("PATCH", "/portal/addresses/:addressId")).toHaveLength(1));
+    const sent = api.calls("PATCH", "/portal/addresses/:addressId")[0];
+    expect(sent.params.addressId).toBe("a00000000000000000000002");
+    expect(sent.body).toMatchObject({ line1: "10 Office Road", city: "Bradford", postcode: "BD1 1AA", isDefault: false });
+  });
+
+  it("carries on after renewing a session that expired while the page was open", async () => {
+    signedInAs(customer());
+    api.on("GET", "/portal/addresses", ok({ addresses: [saved()] }));
+    api.once("GET", "/portal/addresses", fail("CUSTOMER_TOKEN_INVALID"));
+    renderStore("/portal/addresses");
+    expect(await screen.findByText("1 Dairy Lane", { exact: false })).toBeTruthy();
+    expect(api.calls("GET", "/portal/addresses")).toHaveLength(2);
   });
 });

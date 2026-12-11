@@ -228,4 +228,41 @@ describe("email change confirmation link", () => {
     expect(await screen.findByText("This confirmation link is invalid.")).toBeTruthy();
     expect(api.calls("POST", "/portal/auth/email-change/confirm")).toHaveLength(0);
   });
+
+describe("odd cases", () => {
+  it("an invitation answered without details says it is invalid", async () => {
+    signedOut();
+    api.on("GET", "/portal/auth/invite/:token", ok({}));
+    renderStore(`/register?invite=${INVITE}`);
+    expect(await alertText()).toBe("This onboarding link is invalid or expired.");
+  });
+
+  it("registration's code step can send a new code, and shows why it could not", async () => {
+    signedOut();
+    api.on("POST", "/portal/auth/register", ok({ customer: customer(), requiresEmailVerification: true }, undefined, 201));
+    api.once("POST", "/portal/auth/email-verification/resend", ok(null, "If an account exists, a verification code has been sent."));
+    const app = renderStore("/register");
+    await fillRegistration(app);
+    await app.user.click(await screen.findByRole("button", { name: /resend/i }));
+    await waitFor(() => expect(api.calls("POST", "/portal/auth/email-verification/resend")).toHaveLength(1));
+    api.on("POST", "/portal/auth/email-verification/resend", fail("RATE_LIMITED"));
+    await app.user.click(screen.getByRole("button", { name: /resend/i }));
+    expect(await alertText()).toBe("Too many requests, please try again later.");
+    api.on("POST", "/portal/auth/email-verification/resend", NETWORK_DOWN);
+    await app.user.click(screen.getByRole("button", { name: /resend/i }));
+    await waitFor(async () => expect(await alertText()).toBe("Unable to resend code right now. Please try again."));
+  });
+
+  it("the reset page asks for both passwords, and says when it cannot reach the server", async () => {
+    signedOut();
+    const app = renderStore("/reset-password?token=reset-token-1");
+    await app.user.click(await screen.findByRole("button", { name: /reset|update|set/i }));
+    expect(await alertText()).toBe("Please complete both password fields.");
+    api.on("POST", "/portal/auth/password/reset", NETWORK_DOWN);
+    await app.user.type(screen.getByLabelText("New password"), PASSWORD);
+    await app.user.type(screen.getByLabelText("Confirm new password"), PASSWORD);
+    await app.user.click(screen.getByRole("button", { name: /reset|update|set/i }));
+    await waitFor(async () => expect(await alertText()).toBe("Unable to reset password right now. Please try again."));
+  });
+});
 });

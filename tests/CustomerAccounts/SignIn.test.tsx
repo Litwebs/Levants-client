@@ -190,4 +190,16 @@ describe("guards", () => {
     await app.waitForPath("/login");
     expect(localStorage.getItem("portal-authenticated")).toBeNull();
   });
+
+describe("sending a new code from sign-in", () => {
+  it("shows why a new code could not be sent", async () => {
+    signedOut();
+    api.on("POST", "/portal/auth/login", fail("CUSTOMER_EMAIL_NOT_VERIFIED", { data: { requiresEmailVerification: true } }));
+    api.on("POST", "/portal/auth/email-verification/resend", NETWORK_DOWN);
+    const app = renderStore("/login");
+    await fill(app);
+    await app.user.click(await screen.findByRole("button", { name: /resend/i }));
+    await waitFor(async () => expect(await alertText()).toBe("Unable to resend code right now. Please try again."));
+  });
+});
 });
