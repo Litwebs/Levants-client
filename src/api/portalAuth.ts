@@ -22,18 +22,15 @@ export type PortalCustomer = {
   updatedAt?: string;
 };
 
+// Session tokens travel only in HttpOnly cookies; the body carries the customer.
 type LoginResponse = {
   customer: PortalCustomer;
-  accessToken: string;
 };
 
 type RegisterResponse = {
   customer: PortalCustomer;
 };
 
-type AccessTokenResponse = {
-  accessToken: string;
-};
 
 type VerificationRequiredResponse = {
   requiresEmailVerification?: boolean;
@@ -121,7 +118,7 @@ export const portalAuthApi = {
 
   logout: () => api.post<ApiEnvelope<null>>(`${authBase}/logout`),
 
-  refresh: () => api.post<ApiEnvelope<AccessTokenResponse>>(`${authBase}/refresh`),
+  refresh: () => api.post<ApiEnvelope<null>>(`${authBase}/refresh`),
 
   forgotPassword: (payload: ForgotPasswordPayload) =>
     api.post<ApiEnvelope<null>>(`${authBase}/password/forgot`, payload),

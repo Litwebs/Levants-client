@@ -314,8 +314,8 @@ const AddressesPage: React.FC = () => {
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : "Failed to set default address";
+      // Show the reason on the page, as deleting does; rethrowing left an uncaught error behind the dialog.
       setFormError(errorMessage);
-      throw err;
     } finally {
       setDefaultLoading(false);
     }

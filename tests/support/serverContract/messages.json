@@ -1,0 +1,302 @@
+[
+  {
+    "code": "ADDRESS_ADDED",
+    "status": 201,
+    "message": "Address added"
+  },
+  {
+    "code": "ADDRESS_BOOK_EMPTY",
+    "status": 404,
+    "message": "Address not found. No addresses exist on this account."
+  },
+  {
+    "code": "ADDRESS_DEFAULT_UPDATED",
+    "status": 200,
+    "message": "Default address updated"
+  },
+  {
+    "code": "ADDRESS_DELETED",
+    "status": 200,
+    "message": "Address deleted"
+  },
+  {
+    "code": "ADDRESS_LIMIT_REACHED",
+    "status": 400,
+    "message": "Maximum {limit} addresses allowed per account"
+  },
+  {
+    "code": "ADDRESS_NOT_FOUND_DEFAULT",
+    "status": 404,
+    "message": "Address not found. The address you're trying to set as default may have been removed. Please refresh and try again."
+  },
+  {
+    "code": "ADDRESS_NOT_FOUND_DELETE",
+    "status": 404,
+    "message": "Address not found. The address you're trying to delete may have already been removed. Please refresh and try again."
+  },
+  {
+    "code": "ADDRESS_NOT_FOUND_UPDATE",
+    "status": 404,
+    "message": "Address not found. The address you're trying to update may have been removed. Please refresh and try again."
+  },
+  {
+    "code": "ADDRESS_POSTCODE_NOT_COVERED",
+    "status": 400,
+    "message": "We do not currently deliver to that postcode."
+  },
+  {
+    "code": "ADDRESS_UPDATED",
+    "status": 200,
+    "message": "Address updated"
+  },
+  {
+    "code": "CUSTOMER_ACCOUNT_DISABLED",
+    "status": 403,
+    "message": "Account is disabled"
+  },
+  {
+    "code": "CUSTOMER_ACCOUNT_UNKNOWN",
+    "status": 401,
+    "message": "Customer account not found"
+  },
+  {
+    "code": "CUSTOMER_AUTH_REQUIRED",
+    "status": 401,
+    "message": "Authentication required"
+  },
+  {
+    "code": "CUSTOMER_CODE_EXPIRED",
+    "status": 400,
+    "message": "Verification code expired. Please request a new code."
+  },
+  {
+    "code": "CUSTOMER_CODE_INVALID",
+    "status": 400,
+    "message": "Invalid verification code"
+  },
+  {
+    "code": "CUSTOMER_CODE_MISSING",
+    "status": 400,
+    "message": "No verification code found. Please request a new code."
+  },
+  {
+    "code": "CUSTOMER_CODE_SENT",
+    "status": 200,
+    "message": "If an account exists, a verification code has been sent."
+  },
+  {
+    "code": "CUSTOMER_CODE_TOO_MANY",
+    "status": 400,
+    "message": "Too many attempts. Please request a new code."
+  },
+  {
+    "code": "CUSTOMER_CURRENT_PASSWORD_INCORRECT",
+    "status": 400,
+    "message": "Current password is incorrect"
+  },
+  {
+    "code": "CUSTOMER_EMAIL_CHANGE_ACCOUNT_UNKNOWN",
+    "status": 400,
+    "message": "Customer not found"
+  },
+  {
+    "code": "CUSTOMER_EMAIL_CHANGE_EXPIRED",
+    "status": 400,
+    "message": "Email change confirmation link has expired"
+  },
+  {
+    "code": "CUSTOMER_EMAIL_CHANGE_NONE_PENDING",
+    "status": 400,
+    "message": "No pending email change found"
+  },
+  {
+    "code": "CUSTOMER_EMAIL_CHANGE_REQUEST_INVALID",
+    "status": 400,
+    "message": "Invalid request"
+  },
+  {
+    "code": "CUSTOMER_EMAIL_CHANGE_TOKEN_INVALID",
+    "status": 400,
+    "message": "Invalid email change confirmation token"
+  },
+  {
+    "code": "CUSTOMER_EMAIL_CHANGED",
+    "status": 200,
+    "message": "Email address updated successfully"
+  },
+  {
+    "code": "CUSTOMER_EMAIL_NOT_VERIFIED",
+    "status": 403,
+    "message": "Your email is not verified yet. Enter the 6-digit code sent to your email."
+  },
+  {
+    "code": "CUSTOMER_EMAIL_TAKEN",
+    "status": 409,
+    "message": "An account with this email already exists"
+  },
+  {
+    "code": "CUSTOMER_EMAIL_VERIFIED",
+    "status": 200,
+    "message": "Email verified successfully"
+  },
+  {
+    "code": "CUSTOMER_INVITE_INVALID",
+    "status": 400,
+    "message": "Invalid or expired onboarding link"
+  },
+  {
+    "code": "CUSTOMER_INVITE_OTHER_EMAIL",
+    "status": 400,
+    "message": "This onboarding link is for a different email address"
+  },
+  {
+    "code": "CUSTOMER_INVITE_TOKEN_REQUIRED",
+    "status": 400,
+    "message": "Invite token is required"
+  },
+  {
+    "code": "CUSTOMER_LOGGED_OUT",
+    "status": 200,
+    "message": "Logged out successfully"
+  },
+  {
+    "code": "CUSTOMER_LOGIN_DISABLED",
+    "status": 401,
+    "message": "Your account has been disabled. Please contact support."
+  },
+  {
+    "code": "CUSTOMER_LOGIN_INVALID",
+    "status": 401,
+    "message": "Invalid email or password"
+  },
+  {
+    "code": "CUSTOMER_NOT_FOUND",
+    "status": 404,
+    "message": "Customer not found"
+  },
+  {
+    "code": "CUSTOMER_PASSWORD_CHANGED",
+    "status": 200,
+    "message": "Password changed successfully"
+  },
+  {
+    "code": "CUSTOMER_PASSWORD_RESET_DONE",
+    "status": 200,
+    "message": "Password reset successfully"
+  },
+  {
+    "code": "CUSTOMER_PORTAL_REGISTERED_ONLY",
+    "status": 403,
+    "message": "Portal access requires a registered account"
+  },
+  {
+    "code": "CUSTOMER_PROFILE_UPDATED",
+    "status": 200,
+    "message": "Profile updated"
+  },
+  {
+    "code": "CUSTOMER_PROFILE_UPDATED_CONFIRM_EMAIL",
+    "status": 200,
+    "message": "Profile updated. Confirm your new email from the verification link we sent."
+  },
+  {
+    "code": "CUSTOMER_REFRESH_ACCOUNT_UNAVAILABLE",
+    "status": 401,
+    "message": "Customer not found or disabled"
+  },
+  {
+    "code": "CUSTOMER_REFRESH_INVALID",
+    "status": 401,
+    "message": "Invalid or expired refresh token"
+  },
+  {
+    "code": "CUSTOMER_REFRESH_JUST_ROTATED",
+    "status": 401,
+    "message": "Session was just refreshed"
+  },
+  {
+    "code": "CUSTOMER_REFRESH_REQUIRED",
+    "status": 401,
+    "message": "Refresh token required"
+  },
+  {
+    "code": "CUSTOMER_REFRESH_REUSED",
+    "status": 401,
+    "message": "Token mismatch – session revoked"
+  },
+  {
+    "code": "CUSTOMER_REFRESH_SESSION_ENDED",
+    "status": 401,
+    "message": "Session not found or revoked"
+  },
+  {
+    "code": "CUSTOMER_REFRESH_SESSION_EXPIRED",
+    "status": 401,
+    "message": "Session expired"
+  },
+  {
+    "code": "CUSTOMER_REGISTERED",
+    "status": 201,
+    "message": "Registration successful. Verify your email to continue."
+  },
+  {
+    "code": "CUSTOMER_RESET_SENT",
+    "status": 200,
+    "message": "If an account exists, a reset link has been sent."
+  },
+  {
+    "code": "CUSTOMER_RESET_TOKEN_INVALID",
+    "status": 400,
+    "message": "Invalid or expired reset token"
+  },
+  {
+    "code": "CUSTOMER_TOKEN_INVALID",
+    "status": 401,
+    "message": "Invalid or expired token"
+  },
+  {
+    "code": "INTERNAL_ERROR",
+    "status": 500,
+    "message": "Something went wrong, please try again later."
+  },
+  {
+    "code": "INVALID_JSON",
+    "status": 400,
+    "message": "Invalid JSON payload"
+  },
+  {
+    "code": "RATE_LIMITED",
+    "status": 429,
+    "message": "Too many requests, please try again later."
+  },
+  {
+    "code": "RATE_LIMITED_ANALYTICS",
+    "status": 429,
+    "message": "Too many analytics events, please slow down."
+  },
+  {
+    "code": "RATE_LIMITED_LOGIN",
+    "status": 429,
+    "message": "Too many login attempts, please try again later."
+  },
+  {
+    "code": "RATE_LIMITED_SUBMISSIONS",
+    "status": 429,
+    "message": "Too many form submissions, please try again later."
+  },
+  {
+    "code": "REQUEST_FAILED",
+    "status": 400,
+    "message": "Request failed"
+  },
+  {
+    "code": "ROUTE_NOT_FOUND",
+    "status": 404,
+    "message": "Route not found: {method} {path}"
+  },
+  {
+    "code": "VALIDATION_FAILED",
+    "status": 400,
+    "message": "Validation failed"
+  }
+]

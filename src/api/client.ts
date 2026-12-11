@@ -23,6 +23,21 @@ interface RequestOptions extends RequestInit {
 
 let refreshInFlight: Promise<boolean> | null = null;
 
+// A 401 from these means wrong details (or no session to renew), not an expired session, so renewing would
+// only send a pointless extra request.
+const NO_RENEWAL_ENDPOINTS = [
+  '/portal/auth/refresh',
+  '/portal/auth/login',
+  '/portal/auth/register',
+  '/portal/auth/password/forgot',
+  '/portal/auth/password/reset',
+  '/portal/auth/email-verification',
+  '/portal/auth/email-change/confirm',
+  '/portal/auth/logout',
+];
+const shouldRenewSessionFor = (endpoint: string) =>
+  !NO_RENEWAL_ENDPOINTS.some((prefix) => endpoint.split('?')[0].startsWith(prefix));
+
 async function tryRefreshCustomerSession(): Promise<boolean> {
   if (refreshInFlight) return refreshInFlight;
 
@@ -82,10 +97,7 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     credentials: 'include'
 
   });
-  if (
-    response.status === 401 &&
-    !endpoint.includes('/portal/auth/refresh')
-  ) {
+  if (response.status === 401 && shouldRenewSessionFor(endpoint)) {
     const refreshed = await tryRefreshCustomerSession();
     if (refreshed) {
       response = await fetch(url, {

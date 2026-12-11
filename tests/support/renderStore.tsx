@@ -1,0 +1,100 @@
+/**
+ * Mounts the storefront's account screens for a test: the real business-info provider, the real portal session
+ * and guards, and the providers the portal layout puts around each page (theme, customer, addresses).
+ *
+ *   signedOut();                       // the server says nobody is signed in
+ *   signedInAs(customer());             // the server says this customer is signed in
+ *   const app = renderStore("/login");
+ *   app.path()                          // current location
+ */
+
+import type { ReactNode } from "react";
+import { render, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { expect } from "vitest";
+import { BusinessInfoProvider } from "@/context/BusinessInfoContext";
+import { GuestOnlyRoute, PortalHomeRedirect, PortalSessionProvider, RequirePortalAuth } from "@/portal/auth/PortalSession";
+import { ThemeProvider } from "@/portal/context/ThemeContext";
+import { CustomerProvider } from "@/portal/context/CustomerContext";
+import { AddressesProvider } from "@/portal/context/AddressesContext";
+import LoginPage from "@/portal/pages/auth/LoginPage";
+import RegisterPage from "@/portal/pages/auth/RegisterPage";
+import ForgotPasswordPage from "@/portal/pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "@/portal/pages/auth/ResetPasswordPage";
+import ConfirmEmailChangePage from "@/portal/pages/auth/ConfirmEmailChangePage";
+import AccountSettingsPage from "@/portal/pages/AccountSettingsPage";
+import AddressesPage from "@/portal/pages/AddressesPage";
+import { api, fail, ok } from "./fakeApi";
+
+export type Customer = { _id: string; firstName: string; lastName: string; email: string; phone?: string | null; emailVerifiedAt?: string | null; pendingEmail?: string | null; themePreference?: "light" | "dark" };
+
+export const customer = (overrides: Partial<Customer> = {}): Customer => ({
+  _id: "c00000000000000000000001", firstName: "Casey", lastName: "Customer", email: "casey@example.com",
+  phone: "07700900123", emailVerifiedAt: "2026-11-01T10:00:00.000Z", pendingEmail: null, themePreference: "light", ...overrides,
+});
+
+// The fake server's session, standing in for the HttpOnly cookies.
+const session: { customer: Customer | null } = { customer: null };
+
+const answerFromSession = () => {
+  api.on("GET", "/portal/auth/me", () => (session.customer ? ok({ customer: session.customer }) : fail("CUSTOMER_AUTH_REQUIRED")));
+  api.on("POST", "/portal/auth/refresh", () => (session.customer ? ok() : fail("CUSTOMER_REFRESH_REQUIRED")));
+  api.on("GET", "/business-info/public", ok({ business: { companyName: "Levants Dairy", logoUrl: "/logo.png" } }));
+};
+
+export const signedOut = () => { session.customer = null; answerFromSession(); };
+export const signedInAs = (who: Customer) => { session.customer = who; answerFromSession(); };
+/** A handler that starts a session (sign-in succeeded). */
+export const signsIn = (who: Customer) => () => { session.customer = who; return ok({ customer: who }, "Login successful"); };
+export const endSession = () => { session.customer = null; };
+
+let currentPath = "";
+const LocationProbe = () => {
+  const location = useLocation();
+  currentPath = `${location.pathname}${location.search}`;
+  return null;
+};
+
+const portal = (page: ReactNode) => (
+  <RequirePortalAuth>
+    <ThemeProvider>
+      <CustomerProvider>
+        <AddressesProvider>{page}</AddressesProvider>
+      </CustomerProvider>
+    </ThemeProvider>
+  </RequirePortalAuth>
+);
+
+export const renderStore = (startAt: string) => {
+  window.localStorage.clear();
+  const user = userEvent.setup();
+  const view = render(
+    <BusinessInfoProvider>
+      <MemoryRouter initialEntries={[startAt]}>
+        <PortalSessionProvider>
+          <LocationProbe />
+          <Routes>
+            <Route path="/" element={<h1>Home page</h1>} />
+            <Route path="/portal" element={<PortalHomeRedirect />} />
+            <Route path="/login" element={<GuestOnlyRoute><LoginPage /></GuestOnlyRoute>} />
+            <Route path="/register" element={<GuestOnlyRoute><RegisterPage /></GuestOnlyRoute>} />
+            <Route path="/forgot-password" element={<GuestOnlyRoute><ForgotPasswordPage /></GuestOnlyRoute>} />
+            <Route path="/reset-password" element={<GuestOnlyRoute><ResetPasswordPage /></GuestOnlyRoute>} />
+            <Route path="/confirm-email-change" element={<ConfirmEmailChangePage />} />
+            <Route path="/portal/dashboard" element={portal(<h1>Dashboard page</h1>)} />
+            <Route path="/portal/subscriptions/new" element={portal(<h1>New subscription page</h1>)} />
+            <Route path="/portal/account" element={portal(<AccountSettingsPage />)} />
+            <Route path="/portal/addresses" element={portal(<AddressesPage />)} />
+          </Routes>
+        </PortalSessionProvider>
+      </MemoryRouter>
+    </BusinessInfoProvider>,
+  );
+  return {
+    ...view,
+    user,
+    path: () => currentPath,
+    waitForPath: (path: string) => waitFor(() => expect(currentPath).toBe(path)),
+  };
+};

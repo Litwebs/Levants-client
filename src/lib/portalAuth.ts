@@ -21,3 +21,13 @@ export const setPortalLoggedIn = (loggedIn: boolean): void => {
 export const clearPortalAuth = (): void => {
   setPortalLoggedIn(false);
 };
+
+/**
+ * A return address after sign-in or registration: a path on this site, or "/". Addresses such as
+ * "//evil.example" or "/\evil.example" start with "/" but browsers treat them as other websites.
+ */
+export const safeReturnPath = (value: string | null | undefined, fallback = "/"): string => {
+  const path = typeof value === "string" ? value.trim() : "";
+  if (!path.startsWith("/") || path.startsWith("//") || path.startsWith("/\\")) return fallback;
+  return path;
+};

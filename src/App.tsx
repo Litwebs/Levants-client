@@ -50,12 +50,7 @@ import SupportPage from "@/portal/pages/SupportPage";
 import AccountSettingsPage from "@/portal/pages/AccountSettingsPage";
 import StoreCreditPage from "@/portal/pages/StoreCreditPage";
 import NotificationsPage from "@/portal/pages/NotificationsPage";
-import {
-  PORTAL_AUTH_CHANGED_EVENT,
-  isPortalLoggedIn,
-  setPortalLoggedIn,
-} from "@/lib/portalAuth";
-import { portalAuthApi } from "@/api/portalAuth";
+import { GuestOnlyRoute, PortalHomeRedirect, PortalSessionProvider, RequirePortalAuth } from "@/portal/auth/PortalSession";
 
 const queryClient = new QueryClient();
 
@@ -68,41 +63,6 @@ const SITE_URL_TO_CHECK = "https://levantsdairy.co.uk";
 const App = () => {
   const [checking, setChecking] = useState(EXTERNAL_SITE_STATUS_CHECK_ENABLED);
   const [isLive, setIsLive] = useState(true);
-  const [portalAuthReady, setPortalAuthReady] = useState(false);
-  const [portalAuthenticated, setPortalAuthenticated] =
-    useState(isPortalLoggedIn());
-
-  useEffect(() => {
-    let mounted = true;
-
-    const syncAuthState = async () => {
-      try {
-        await portalAuthApi.me();
-        if (!mounted) return;
-        setPortalLoggedIn(true);
-        setPortalAuthenticated(true);
-      } catch {
-        if (!mounted) return;
-        setPortalLoggedIn(false);
-        setPortalAuthenticated(false);
-      } finally {
-        if (mounted) setPortalAuthReady(true);
-      }
-    };
-
-    void syncAuthState();
-
-    const handleAuthChanged = () => {
-      setPortalAuthenticated(isPortalLoggedIn());
-    };
-
-    window.addEventListener(PORTAL_AUTH_CHANGED_EVENT, handleAuthChanged);
-    return () => {
-      mounted = false;
-      window.removeEventListener(PORTAL_AUTH_CHANGED_EVENT, handleAuthChanged);
-    };
-  }, []);
-
   useEffect(() => {
     if (!EXTERNAL_SITE_STATUS_CHECK_ENABLED || import.meta.env.DEV || import.meta.env.MODE === "uat") {
       setChecking(false);
@@ -157,18 +117,6 @@ const App = () => {
     );
   }
 
-  const RequirePortalAuth = ({ children }: { children: JSX.Element }) => {
-    if (!portalAuthReady) return null;
-    if (!portalAuthenticated) return <Navigate to="/login" replace />;
-    return children;
-  };
-
-  const GuestOnlyRoute = ({ children }: { children: JSX.Element }) => {
-    if (!portalAuthReady) return null;
-    if (portalAuthenticated) return <Navigate to="/portal/dashboard" replace />;
-    return children;
-  };
-
   return (
     <QueryClientProvider client={queryClient}>
       <BusinessInfoProvider>
@@ -186,6 +134,7 @@ const App = () => {
                 )}
                 <ScrollToTop />
                 <ScrollToTopButton />
+                <PortalSessionProvider>
                 <Routes>
                   {import.meta.env.DEV && (
                     <Route path="/component-catalog" element={<ComponentCatalogPage />} />
@@ -295,14 +244,7 @@ const App = () => {
                   {/* Auth */}
                   <Route
                     path="/portal"
-                    element={
-                      <Navigate
-                        to={
-                          portalAuthenticated ? "/portal/dashboard" : "/login"
-                        }
-                        replace
-                      />
-                    }
+                    element={<PortalHomeRedirect />}
                   />
                   <Route
                     path="/login"
@@ -499,6 +441,7 @@ const App = () => {
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
+                </PortalSessionProvider>
               </BrowserRouter>
             </TooltipProvider>
             </OrdersProvider>

@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ApiError } from "@/api/client";
 import { portalAuthApi } from "@/api/portalAuth";
-import { setPortalLoggedIn } from "@/lib/portalAuth";
+import { safeReturnPath, setPortalLoggedIn } from "@/lib/portalAuth";
 import { useBusinessInfo } from "@/context/BusinessInfoContext";
 
 const LoginPage: React.FC = () => {
@@ -27,10 +27,7 @@ const LoginPage: React.FC = () => {
   const [resendLoading, setResendLoading] = useState(false);
 
   const redirectParam = searchParams.get("redirect");
-  const redirectTarget =
-    typeof redirectParam === "string" && redirectParam.startsWith("/")
-      ? redirectParam
-      : "/";
+  const redirectTarget = safeReturnPath(redirectParam);
   const isPreparedSubscription = redirectTarget.includes(
     "/portal/subscriptions/new?prepared=1",
   );

@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ApiError } from "@/api/client";
 import { portalAuthApi } from "@/api/portalAuth";
-import { setPortalLoggedIn } from "@/lib/portalAuth";
+import { safeReturnPath, setPortalLoggedIn } from "@/lib/portalAuth";
 import { useBusinessInfo } from "@/context/BusinessInfoContext";
 
 const RegisterPage: React.FC = () => {
@@ -33,10 +33,7 @@ const RegisterPage: React.FC = () => {
   const inviteToken = (searchParams.get("invite") || "").trim();
   const redirectParam = searchParams.get("redirect");
   const defaultRedirectTarget = inviteToken ? "/portal/subscriptions/new" : "/";
-  const redirectTarget =
-    typeof redirectParam === "string" && redirectParam.startsWith("/")
-      ? redirectParam
-      : defaultRedirectTarget;
+  const redirectTarget = safeReturnPath(redirectParam, defaultRedirectTarget);
   const loginLink = `/login?redirect=${encodeURIComponent(redirectTarget)}`;
 
   const normalizedEmail = email.trim().toLowerCase();

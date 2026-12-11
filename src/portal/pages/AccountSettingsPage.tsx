@@ -263,10 +263,11 @@ const AccountSettingsPage: React.FC = () => {
           )}
 
           <div className="space-y-1.5">
-            <Label>Current password</Label>
+            <Label htmlFor="currentPassword">Current password</Label>
             <div className="relative">
               <Input
                 type={showCurrent ? "text" : "password"}
+                id="currentPassword"
                 data-tour="password-current" placeholder="Enter current password"
                 className="pr-10"
                 value={currentPassword}
@@ -276,6 +277,7 @@ const AccountSettingsPage: React.FC = () => {
                 type="button"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 onClick={() => setShowCurrent((v) => !v)}
+                aria-label={showCurrent ? "Hide current password" : "Show current password"}
               >
                 {showCurrent ? (
                   <EyeOff className="h-4 w-4" />
@@ -286,10 +288,11 @@ const AccountSettingsPage: React.FC = () => {
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label>New password</Label>
+            <Label htmlFor="newPassword">New password</Label>
             <div className="relative">
               <Input
                 type={showNew ? "text" : "password"}
+                id="newPassword"
                 data-tour="password-new" placeholder="Create new password"
                 className="pr-10"
                 value={newPassword}
@@ -299,6 +302,7 @@ const AccountSettingsPage: React.FC = () => {
                 type="button"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 onClick={() => setShowNew((v) => !v)}
+                aria-label={showNew ? "Hide new password" : "Show new password"}
               >
                 {showNew ? (
                   <EyeOff className="h-4 w-4" />
@@ -309,10 +313,11 @@ const AccountSettingsPage: React.FC = () => {
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label>Confirm new password</Label>
+            <Label htmlFor="confirmNewPassword">Confirm new password</Label>
             <div className="relative">
               <Input
                 type={showConfirm ? "text" : "password"}
+                id="confirmNewPassword"
                 data-tour="password-confirm" placeholder="Repeat new password"
                 className="pr-10"
                 value={confirmNewPassword}
@@ -322,6 +327,7 @@ const AccountSettingsPage: React.FC = () => {
                 type="button"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 onClick={() => setShowConfirm((v) => !v)}
+                aria-label={showConfirm ? "Hide confirmation" : "Show confirmation"}
               >
                 {showConfirm ? (
                   <EyeOff className="h-4 w-4" />
