@@ -231,6 +231,30 @@ describe("email change confirmation link", () => {
 });
 
 describe("more registration and reset cases", () => {
+  it("registration's code step confirms a new code was sent", async () => {
+    signedOut();
+    api.on("POST", "/portal/auth/register", ok({ customer: customer(), requiresEmailVerification: true }, undefined, 201));
+    api.on("POST", "/portal/auth/email-verification/resend", ok(null, "If an account exists, a verification code has been sent."));
+    const app = renderStore("/register");
+    await fillRegistration(app);
+    await app.user.click(await screen.findByRole("button", { name: /resend/i }));
+    expect((await screen.findByRole("status")).textContent).toBe("A new code has been sent to your email.");
+  });
+
+  it("if signing in fails after the code is accepted, opens sign in with the email filled and says it is verified", async () => {
+    signedOut();
+    api.on("POST", "/portal/auth/register", ok({ customer: customer(), requiresEmailVerification: true }, undefined, 201));
+    api.on("POST", "/portal/auth/email-verification/confirm", ok({ customer: customer() }, "Email verified successfully"));
+    api.on("POST", "/portal/auth/login", NETWORK_DOWN);
+    const app = renderStore("/register");
+    await fillRegistration(app);
+    await app.user.type(await screen.findByLabelText("Verification code"), "654321");
+    await app.user.click(screen.getByRole("button", { name: /verify/i }));
+    await app.waitForPath("/login?email=robin%40example.com&redirect=%2F&verified=1");
+    expect((await screen.findByRole("status")).textContent).toBe("Your email is verified. Please sign in.");
+    expect((screen.getByLabelText("Email address") as HTMLInputElement).value).toBe("robin@example.com");
+  });
+
   it("an invitation answered without details says it is invalid", async () => {
     signedOut();
     api.on("GET", "/portal/auth/invite/:token", ok({}));

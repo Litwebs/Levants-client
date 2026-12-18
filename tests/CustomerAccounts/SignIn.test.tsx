@@ -203,6 +203,32 @@ describe("autofill", () => {
 });
 
 describe("sending a new code from sign-in", () => {
+  it("confirms when a new code has been sent", async () => {
+    signedOut();
+    api.on("POST", "/portal/auth/login", fail("CUSTOMER_EMAIL_NOT_VERIFIED", { data: { requiresEmailVerification: true } }));
+    api.on("POST", "/portal/auth/email-verification/resend", ok(null, "If an account exists, a verification code has been sent."));
+    const app = renderStore("/login");
+    await fill(app);
+    await app.user.click(await screen.findByRole("button", { name: /resend/i }));
+    expect((await screen.findByRole("status")).textContent).toBe("A new code has been sent to your email.");
+  });
+
+  it("if signing in fails after the code is accepted, goes back to sign in and says the email is verified", async () => {
+    signedOut();
+    api.on("POST", "/portal/auth/login", fail("CUSTOMER_EMAIL_NOT_VERIFIED", { data: { requiresEmailVerification: true } }));
+    api.on("POST", "/portal/auth/email-verification/confirm", ok({ customer: customer() }, "Email verified successfully"));
+    const app = renderStore("/login");
+    await fill(app);
+    const codeBox = await screen.findByLabelText("Verification code");
+    api.on("POST", "/portal/auth/login", NETWORK_DOWN);
+    await app.user.type(codeBox, "654321");
+    await app.user.click(screen.getByRole("button", { name: /verify/i }));
+    expect((await screen.findByRole("status")).textContent).toBe("Your email is verified. Please sign in.");
+    expect(screen.queryByLabelText("Verification code")).toBeNull();
+    expect((screen.getByLabelText("Email address") as HTMLInputElement).value).toBe("casey@example.com");
+    expect(await alertText()).toBe("Unable to sign in right now. Please try again.");
+  });
+
   it("shows why a new code could not be sent", async () => {
     signedOut();
     api.on("POST", "/portal/auth/login", fail("CUSTOMER_EMAIL_NOT_VERIFIED", { data: { requiresEmailVerification: true } }));

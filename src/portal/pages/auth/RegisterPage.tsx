@@ -28,6 +28,7 @@ const RegisterPage: React.FC = () => {
   const [verificationCode, setVerificationCode] = useState("");
   const [verificationLoading, setVerificationLoading] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [inviteLoading, setInviteLoading] = useState(false);
 
   const inviteToken = (searchParams.get("invite") || "").trim();
@@ -139,19 +140,26 @@ const RegisterPage: React.FC = () => {
         email: normalizedEmail,
         code: verificationCode.trim(),
       });
-
-      await portalAuthApi.login({
-        email: normalizedEmail,
-        password,
-      });
-      setPortalLoggedIn(true);
-      navigate(redirectTarget);
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);
       } else {
         setError("Unable to verify code right now. Please try again.");
       }
+      setVerificationLoading(false);
+      return;
+    }
+    // The code is used up now: if signing in fails, send the customer to sign in with their email
+    // filled in, rather than leaving them on a code screen whose code no longer works.
+    try {
+      await portalAuthApi.login({
+        email: normalizedEmail,
+        password,
+      });
+      setPortalLoggedIn(true);
+      navigate(redirectTarget);
+    } catch {
+      navigate(`/login?email=${encodeURIComponent(normalizedEmail)}&redirect=${encodeURIComponent(redirectTarget)}&verified=1`);
     } finally {
       setVerificationLoading(false);
     }
@@ -159,9 +167,11 @@ const RegisterPage: React.FC = () => {
 
   const handleResendCode = async () => {
     setError(null);
+    setNotice(null);
     setResendLoading(true);
     try {
       await portalAuthApi.resendEmailCode({ email: normalizedEmail });
+      setNotice("A new code has been sent to your email.");
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);
@@ -212,6 +222,11 @@ const RegisterPage: React.FC = () => {
             )}
           </div>
 
+          {notice && (
+            <Alert role="status" className="mb-4">
+              <AlertDescription>{notice}</AlertDescription>
+            </Alert>
+          )}
           {error && (
             <Alert variant="destructive" className="mb-4">
               <AlertDescription>{error}</AlertDescription>

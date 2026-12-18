@@ -25,6 +25,10 @@ const LoginPage: React.FC = () => {
   const [verificationCode, setVerificationCode] = useState("");
   const [verificationLoading, setVerificationLoading] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
+  // Good news shown above the form (a new code was sent, the email is now verified).
+  const [notice, setNotice] = useState<string | null>(() =>
+    searchParams.get("verified") === "1" ? "Your email is verified. Please sign in." : null,
+  );
 
   const redirectParam = searchParams.get("redirect");
   const redirectTarget = safeReturnPath(redirectParam);
@@ -40,6 +44,7 @@ const LoginPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setNotice(null);
 
     if (!email.trim() || !password) {
       setError("Please enter your email and password.");
@@ -87,15 +92,26 @@ const LoginPage: React.FC = () => {
         email: normalizedEmail,
         code: verificationCode.trim(),
       });
-      await portalAuthApi.login({ email: normalizedEmail, password });
-      setPortalLoggedIn(true);
-      navigate(redirectTarget);
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);
       } else {
         setError("Unable to verify code right now. Please try again.");
       }
+      setVerificationLoading(false);
+      return;
+    }
+    // The code is used up now, so if signing in fails, go back to the sign-in form rather than
+    // leaving the customer on a code screen whose code no longer works.
+    try {
+      await portalAuthApi.login({ email: normalizedEmail, password });
+      setPortalLoggedIn(true);
+      navigate(redirectTarget);
+    } catch (err) {
+      setRequiresVerification(false);
+      setVerificationCode("");
+      setNotice("Your email is verified. Please sign in.");
+      setError(err instanceof ApiError ? err.message : "Unable to sign in right now. Please try again.");
     } finally {
       setVerificationLoading(false);
     }
@@ -108,9 +124,11 @@ const LoginPage: React.FC = () => {
       return;
     }
 
+    setNotice(null);
     setResendLoading(true);
     try {
       await portalAuthApi.resendEmailCode({ email: normalizedEmail });
+      setNotice("A new code has been sent to your email.");
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);
@@ -167,6 +185,11 @@ const LoginPage: React.FC = () => {
             )}
           </div>
 
+          {notice && (
+            <Alert role="status" className="mb-4">
+              <AlertDescription>{notice}</AlertDescription>
+            </Alert>
+          )}
           {error && (
             <Alert variant="destructive" className="mb-4">
               <AlertDescription>{error}</AlertDescription>
