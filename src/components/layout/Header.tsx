@@ -149,7 +149,8 @@ const Header: React.FC<HeaderProps> = ({
     localStorage.setItem("portal-theme", themePreference);
 
     if (portalLoggedIn) {
-      void portalAuthApi.updateProfile({ themePreference });
+      // The choice applies at once; if saving it fails, it still holds on this device.
+      portalAuthApi.updateProfile({ themePreference }).catch(() => {});
     }
   };
 

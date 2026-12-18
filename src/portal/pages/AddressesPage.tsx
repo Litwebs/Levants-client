@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -494,6 +495,7 @@ const AddressesPage: React.FC = () => {
         <DialogContent className="max-w-xl max-h-[calc(100dvh_-_2rem)] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Add New Address</DialogTitle>
+            <DialogDescription>Fields marked * are required. We deliver to postcodes in our delivery area.</DialogDescription>
           </DialogHeader>
           <AddressForm
             onSave={handleSaveNew}
@@ -511,6 +513,7 @@ const AddressesPage: React.FC = () => {
         <DialogContent className="max-w-xl max-h-[calc(100dvh_-_2rem)] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Edit Address</DialogTitle>
+            <DialogDescription>Change any field and save. Fields marked * are required.</DialogDescription>
           </DialogHeader>
           {editAddress && (
             <AddressForm

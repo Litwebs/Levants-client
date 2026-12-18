@@ -142,7 +142,9 @@ describe("signing out", () => {
     signedInAs(customer());
     api.on("POST", "/portal/auth/logout", () => { endSession(); return ok(null, "Logged out successfully"); });
     const app = renderStore("/portal/account");
-    await app.user.click(await screen.findByRole("button", { name: /sign out/i }));
+    // The Account settings page's own button (the account menu has its own, tested with the shell).
+    await screen.findByLabelText("First name");
+    await app.user.click(within(screen.getByRole("main")).getByRole("button", { name: /sign out/i }));
     const dialog = await screen.findByRole("dialog");
     await app.user.click(within(dialog).getByRole("button", { name: "Sign out" }));
     await app.waitForPath("/login");
@@ -251,6 +253,14 @@ describe("address book", () => {
     api.on("GET", "/portal/addresses", fail("INTERNAL_ERROR"));
     renderStore("/portal/addresses");
     expect(await screen.findByText("Something went wrong, please try again later.")).toBeTruthy();
+  });
+
+  it("the add and edit forms describe themselves to screen readers", async () => {
+    const { app } = await openBook();
+    await app.user.click(screen.getByRole("button", { name: /add (new )?address/i }));
+    const adding = await screen.findByRole("dialog");
+    expect(adding.getAttribute("aria-describedby")).toBeTruthy();
+    expect(document.getElementById(adding.getAttribute("aria-describedby")!)?.textContent).toMatch(/required/);
   });
 
   it("edits an address with its saved details filled in", async () => {

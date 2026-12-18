@@ -15,9 +15,8 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { expect } from "vitest";
 import { BusinessInfoProvider } from "@/context/BusinessInfoContext";
 import { GuestOnlyRoute, PortalHomeRedirect, PortalSessionProvider, RequirePortalAuth } from "@/portal/auth/PortalSession";
-import { ThemeProvider } from "@/portal/context/ThemeContext";
-import { CustomerProvider } from "@/portal/context/CustomerContext";
-import { AddressesProvider } from "@/portal/context/AddressesContext";
+import PortalLayout from "@/portal/components/PortalLayout";
+import { CartProvider } from "@/context/CartContext";
 import LoginPage from "@/portal/pages/auth/LoginPage";
 import RegisterPage from "@/portal/pages/auth/RegisterPage";
 import ForgotPasswordPage from "@/portal/pages/auth/ForgotPasswordPage";
@@ -26,6 +25,15 @@ import ConfirmEmailChangePage from "@/portal/pages/auth/ConfirmEmailChangePage";
 import AccountSettingsPage from "@/portal/pages/AccountSettingsPage";
 import AddressesPage from "@/portal/pages/AddressesPage";
 import { api, fail, ok } from "./fakeApi";
+
+// The account shell measures the site header; real browsers have ResizeObserver, the test browser doesn't.
+if (!("ResizeObserver" in globalThis)) {
+  (globalThis as { ResizeObserver?: unknown }).ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}
 
 export type Customer = { _id: string; firstName: string; lastName: string; email: string; phone?: string | null; emailVerifiedAt?: string | null; pendingEmail?: string | null; themePreference?: "light" | "dark" };
 
@@ -41,6 +49,10 @@ const answerFromSession = () => {
   api.on("GET", "/portal/auth/me", () => (session.customer ? ok({ customer: session.customer }) : fail("CUSTOMER_AUTH_REQUIRED")));
   api.on("POST", "/portal/auth/refresh", () => (session.customer ? ok() : fail("CUSTOMER_REFRESH_REQUIRED")));
   api.on("GET", "/business-info/public", ok({ business: { companyName: "Levants Dairy", logoUrl: "/logo.png" } }));
+  api.on("GET", "/discounts/active", ok({ items: [] }));
+  // The site header's own requests: nothing to show.
+  api.on("GET", "/deals", ok({ deals: [] }));
+  api.on("GET", "/announcements/active", ok({ announcement: null }));
 };
 
 export const signedOut = () => { session.customer = null; answerFromSession(); };
@@ -56,13 +68,10 @@ const LocationProbe = () => {
   return null;
 };
 
+// Exactly as the app mounts account pages: inside the account shell, which brings its own providers.
 const portal = (page: ReactNode) => (
   <RequirePortalAuth>
-    <ThemeProvider>
-      <CustomerProvider>
-        <AddressesProvider>{page}</AddressesProvider>
-      </CustomerProvider>
-    </ThemeProvider>
+    <PortalLayout>{page}</PortalLayout>
   </RequirePortalAuth>
 );
 
@@ -71,6 +80,7 @@ export const renderStore = (startAt: string) => {
   const user = userEvent.setup();
   const view = render(
     <BusinessInfoProvider>
+      <CartProvider>
       <MemoryRouter initialEntries={[startAt]}>
         <PortalSessionProvider>
           <LocationProbe />
@@ -89,6 +99,7 @@ export const renderStore = (startAt: string) => {
           </Routes>
         </PortalSessionProvider>
       </MemoryRouter>
+      </CartProvider>
     </BusinessInfoProvider>,
   );
   return {

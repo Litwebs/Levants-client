@@ -118,7 +118,8 @@ const PortalLayoutInner: React.FC<PortalLayoutProps> = ({ children }) => {
   const handleThemeToggle = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setThemePreference(nextTheme);
-    void updateCustomerProfile({ themePreference: nextTheme });
+    // The choice applies at once; if saving it fails, it still holds on this device.
+    updateCustomerProfile({ themePreference: nextTheme }).catch(() => {});
   };
 
   const handleLogout = async () => {

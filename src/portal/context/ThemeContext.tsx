@@ -1,5 +1,6 @@
 import React, {
   createContext,
+  useCallback,
   useContext,
   useLayoutEffect,
   useState,
@@ -50,9 +51,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
-  const setThemePreference = (nextTheme: Theme) => {
+  // Stable across renders: the account shell re-applies the saved theme only when that changes,
+  // not every time the theme does (which undid each toggle until the server confirmed it).
+  const setThemePreference = useCallback((nextTheme: Theme) => {
     setTheme(nextTheme);
-  };
+  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setThemePreference }}>
