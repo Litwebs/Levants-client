@@ -192,6 +192,16 @@ describe("guards", () => {
   });
 });
 
+describe("autofill", () => {
+  it("the code box lets phones offer the emailed code", async () => {
+    signedOut();
+    api.on("POST", "/portal/auth/login", fail("CUSTOMER_EMAIL_NOT_VERIFIED", { data: { requiresEmailVerification: true } }));
+    const app = renderStore("/login");
+    await fill(app);
+    expect((await screen.findByLabelText("Verification code")).getAttribute("autocomplete")).toBe("one-time-code");
+  });
+});
+
 describe("sending a new code from sign-in", () => {
   it("shows why a new code could not be sent", async () => {
     signedOut();

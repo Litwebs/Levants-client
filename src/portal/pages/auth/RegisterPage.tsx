@@ -352,6 +352,7 @@ const RegisterPage: React.FC = () => {
                 <Label htmlFor="verificationCode">Verification code</Label>
                 <Input
                   id="verificationCode"
+                  autoComplete="one-time-code"
                   inputMode="numeric"
                   pattern="[0-9]*"
                   maxLength={6}

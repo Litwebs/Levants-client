@@ -120,6 +120,17 @@ describe("password", () => {
   });
 });
 
+describe("password managers and autofill", () => {
+  it("account settings tell the browser which saved details fit each field", async () => {
+    signedInAs(customer());
+    renderStore("/portal/account");
+    await waitFor(() => expect((screen.getByLabelText("First name") as HTMLInputElement).value).toBe("Casey"));
+    const hint = (label: string) => screen.getByLabelText(label).getAttribute("autocomplete");
+    expect([hint("First name"), hint("Last name"), hint("Email address"), hint("Phone number")]).toEqual(["given-name", "family-name", "email", "tel"]);
+    expect([hint("Current password"), hint("New password"), hint("Confirm new password")]).toEqual(["current-password", "new-password", "new-password"]);
+  });
+});
+
 describe("when the server cannot be reached", () => {
   it("says so on saving the profile and changing the password", async () => {
     signedInAs(customer());

@@ -177,6 +177,7 @@ const AccountSettingsPage: React.FC = () => {
                 <Label htmlFor="firstName">First name</Label>
                 <Input
                   data-tour="account-firstName" id="firstName"
+                  autoComplete="given-name"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   disabled={loading}
@@ -186,6 +187,7 @@ const AccountSettingsPage: React.FC = () => {
                 <Label htmlFor="lastName">Last name</Label>
                 <Input
                   data-tour="account-lastName" id="lastName"
+                  autoComplete="family-name"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   disabled={loading}
@@ -196,6 +198,7 @@ const AccountSettingsPage: React.FC = () => {
               <Label htmlFor="email">Email address</Label>
               <Input
                 data-tour="account-email" id="email"
+                  autoComplete="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -206,6 +209,7 @@ const AccountSettingsPage: React.FC = () => {
               <Label htmlFor="phone">Phone number</Label>
               <Input
                 data-tour="account-phone" id="phone"
+                autoComplete="tel"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -267,6 +271,7 @@ const AccountSettingsPage: React.FC = () => {
             <div className="relative">
               <Input
                 type={showCurrent ? "text" : "password"}
+                autoComplete="current-password"
                 id="currentPassword"
                 data-tour="password-current" placeholder="Enter current password"
                 className="pr-10"
@@ -292,6 +297,7 @@ const AccountSettingsPage: React.FC = () => {
             <div className="relative">
               <Input
                 type={showNew ? "text" : "password"}
+                autoComplete="new-password"
                 id="newPassword"
                 data-tour="password-new" placeholder="Create new password"
                 className="pr-10"
@@ -317,6 +323,7 @@ const AccountSettingsPage: React.FC = () => {
             <div className="relative">
               <Input
                 type={showConfirm ? "text" : "password"}
+                autoComplete="new-password"
                 id="confirmNewPassword"
                 data-tour="password-confirm" placeholder="Repeat new password"
                 className="pr-10"
