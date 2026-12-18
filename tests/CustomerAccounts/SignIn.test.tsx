@@ -167,10 +167,14 @@ describe("guards", () => {
     await app.waitForPath("/portal/dashboard");
   });
 
-  it("sends a signed-out visitor from a portal page to sign in", async () => {
+  it("sends a signed-out visitor from a portal page to sign in, and back to that page afterwards", async () => {
     signedOut();
-    const app = renderStore("/portal/account");
-    await app.waitForPath("/login");
+    api.on("POST", "/portal/auth/login", signsIn(customer()));
+    api.on("GET", "/portal/addresses", ok({ addresses: [] }));
+    const app = renderStore("/portal/addresses?view=all");
+    await app.waitForPath("/login?redirect=%2Fportal%2Faddresses%3Fview%3Dall");
+    await fill(app);
+    await app.waitForPath("/portal/addresses?view=all");
   });
 
   it("sends /portal to the dashboard or to sign in", async () => {
@@ -187,7 +191,7 @@ describe("guards", () => {
     signedOut();
     localStorage.setItem("portal-authenticated", "true");
     const app = renderStore("/portal/account");
-    await app.waitForPath("/login");
+    await app.waitForPath("/login?redirect=%2Fportal%2Faccount");
     expect(localStorage.getItem("portal-authenticated")).toBeNull();
   });
 });

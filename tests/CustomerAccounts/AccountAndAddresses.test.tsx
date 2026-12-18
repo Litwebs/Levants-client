@@ -193,7 +193,7 @@ describe("address book", () => {
     expect(await screen.findByText("No saved addresses")).toBeTruthy();
   });
 
-  it("adds an address", async () => {
+  it("adds an address, with the country already filled in", async () => {
     signedInAs(customer());
     api.on("GET", "/portal/addresses", ok({ addresses: [] }));
     api.on("POST", "/portal/addresses", (req) => ok({ address: saved({ ...req.body }) }, "Address added", 201));
@@ -202,11 +202,11 @@ describe("address book", () => {
     await store.user.type(screen.getByLabelText("Address line 1 *"), "1 Dairy Lane");
     await store.user.type(screen.getByLabelText("City *"), "Bradford");
     await store.user.type(screen.getByLabelText("Postcode *"), "BD1 1AA");
-    const country = screen.getByLabelText("Country *") as HTMLInputElement;
-    if (!country.value) await store.user.type(country, "United Kingdom");
+    // Every delivery area is in the UK, so a new address starts with the country filled in.
+    expect((screen.getByLabelText("Country *") as HTMLInputElement).value).toBe("United Kingdom");
     await store.user.click(screen.getByRole("button", { name: "Save Address" }));
     await waitFor(() => expect(api.calls("POST", "/portal/addresses")).toHaveLength(1));
-    expect(api.calls("POST", "/portal/addresses")[0].body).toMatchObject({ line1: "1 Dairy Lane", city: "Bradford", postcode: "BD1 1AA" });
+    expect(api.calls("POST", "/portal/addresses")[0].body).toMatchObject({ line1: "1 Dairy Lane", city: "Bradford", postcode: "BD1 1AA", country: "United Kingdom" });
   });
 
   it("shows why an address was refused, and keeps the form open", async () => {

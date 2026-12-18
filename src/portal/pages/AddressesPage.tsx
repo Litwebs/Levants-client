@@ -20,6 +20,9 @@ import {
   ConfirmationModal,
 } from "@/portal/components/PortalUI";
 
+// Levants only delivers in the UK (see the delivery areas).
+const DEFAULT_COUNTRY = "United Kingdom";
+
 const DELIVERY_INSTRUCTIONS_LIMIT = 500;
 const getAddressId = (address: PortalAddress) =>
   address._id || address.id || "";
@@ -67,12 +70,14 @@ const AddressForm: React.FC<{
       if (cityRef.current) cityRef.current.value = initial.city || "";
       if (postcodeRef.current)
         postcodeRef.current.value = initial.postcode || "";
-      if (countryRef.current) countryRef.current.value = initial.country || "";
+      if (countryRef.current) countryRef.current.value = initial.country || DEFAULT_COUNTRY;
       if (deliveryInstructionsRef.current)
         deliveryInstructionsRef.current.value =
           initial.deliveryInstructions || "";
       setIsDefault(Boolean(initial.isDefault));
     } else {
+      // Every delivery area is in the UK, so a new address starts with it filled in.
+      if (countryRef.current) countryRef.current.value = DEFAULT_COUNTRY;
       setIsDefault(false);
     }
   }, [initial]);

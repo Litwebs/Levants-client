@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { portalAuthApi } from "@/api/portalAuth";
 import {
   PORTAL_AUTH_CHANGED_EVENT,
@@ -56,11 +56,15 @@ export const PortalSessionProvider = ({ children }: { children: ReactNode }) => 
 
 export const usePortalSession = () => useContext(PortalSessionContext);
 
-/** Portal pages: signed-in customers only; everyone else goes to sign in. */
+/** Portal pages: signed-in customers only; everyone else goes to sign in, and back here after. */
 export const RequirePortalAuth = ({ children }: { children: JSX.Element }) => {
   const { ready, authenticated } = usePortalSession();
+  const location = useLocation();
   if (!ready) return null;
-  if (!authenticated) return <Navigate to="/login" replace />;
+  if (!authenticated) {
+    const back = `${location.pathname}${location.search}`;
+    return <Navigate to={`/login?redirect=${encodeURIComponent(back)}`} replace />;
+  }
   return children;
 };
 
