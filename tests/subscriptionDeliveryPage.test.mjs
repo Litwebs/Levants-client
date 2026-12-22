@@ -75,3 +75,20 @@ test("delivery history starts at the newest delivery and stays descending across
   assert.deepEqual(f.reads, [3, 2]);
   assert.equal(first.deliveries[0]._id, "0");
 });
+
+test("add-ons skip a delivery past its cut-off and use the next one that can still change", async () => {
+  const deliveries = [
+    { _id: "sunday10", scheduledDate: "2027-01-10T00:00:00Z", status: "scheduled", isPastCutoff: true },
+    { _id: "sunday17", scheduledDate: "2027-01-17T00:00:00Z", status: "scheduled", isPastCutoff: false },
+  ];
+  const first = { deliveries, meta: { page: 1, pageSize: 20, total: 2 } };
+  const result = await findAddOn(first, async () => assert.fail("No extra page expected"), new Date("2027-01-09T10:00:00Z"));
+  assert.equal(result?._id, "sunday17");
+});
+
+test("a pending add-on keeps its original delivery even once that delivery is past its cut-off", async () => {
+  const deliveries = [{ _id: "sunday10", scheduledDate: "2027-01-10T00:00:00Z", status: "scheduled", isPastCutoff: true }];
+  const first = { deliveries, meta: { page: 1, pageSize: 20, total: 1 } };
+  const pending = { deliveryId: "sunday10", deliveryDate: "2027-01-10T00:00:00Z" };
+  assert.equal((await findAddOn(first, async () => assert.fail(), new Date("2027-01-09T10:00:00Z"), "Europe/London", pending))?._id, "sunday10");
+});

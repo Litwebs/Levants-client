@@ -54,6 +54,8 @@ export async function findSubscriptionAddOnDelivery(
       if (pending) return delivery._id === pending.deliveryId;
       const scheduled = new Date(delivery.scheduledDate);
       if (!Number.isFinite(scheduled.getTime()) || day.format(scheduled) < today) return false;
+      // A delivery past its cut-off can't take extras; they go on the next one that can.
+      if (delivery.isPastCutoff) return false;
       return delivery.status === "scheduled" ||
         (delivery.status === "generated" &&
           delivery.order?.deliveryStatus === "ordered" &&
