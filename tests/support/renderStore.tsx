@@ -17,6 +17,7 @@ import { BusinessInfoProvider } from "@/context/BusinessInfoContext";
 import { GuestOnlyRoute, PortalHomeRedirect, PortalSessionProvider, RequirePortalAuth } from "@/portal/auth/PortalSession";
 import PortalLayout from "@/portal/components/PortalLayout";
 import { CartProvider } from "@/context/CartContext";
+import { ProductsProvider } from "@/context/Products/ProductsContext";
 import LoginPage from "@/portal/pages/auth/LoginPage";
 import RegisterPage from "@/portal/pages/auth/RegisterPage";
 import ForgotPasswordPage from "@/portal/pages/auth/ForgotPasswordPage";
@@ -24,6 +25,9 @@ import ResetPasswordPage from "@/portal/pages/auth/ResetPasswordPage";
 import ConfirmEmailChangePage from "@/portal/pages/auth/ConfirmEmailChangePage";
 import AccountSettingsPage from "@/portal/pages/AccountSettingsPage";
 import AddressesPage from "@/portal/pages/AddressesPage";
+import SubscriptionsPage from "@/portal/pages/SubscriptionsPage";
+import SubscriptionDetailPage from "@/portal/pages/SubscriptionDetailPage";
+import SubscriptionDeliveryAddOnPage from "@/portal/pages/SubscriptionDeliveryAddOnPage";
 import { api, fail, ok } from "./fakeApi";
 
 // The account shell measures the site header; real browsers have ResizeObserver, the test browser doesn't.
@@ -81,6 +85,7 @@ export const renderStore = (startAt: string) => {
   const view = render(
     <BusinessInfoProvider>
       <CartProvider>
+      <ProductsProvider>
       <MemoryRouter initialEntries={[startAt]}>
         <PortalSessionProvider>
           <LocationProbe />
@@ -93,12 +98,18 @@ export const renderStore = (startAt: string) => {
             <Route path="/reset-password" element={<GuestOnlyRoute><ResetPasswordPage /></GuestOnlyRoute>} />
             <Route path="/confirm-email-change" element={<ConfirmEmailChangePage />} />
             <Route path="/portal/dashboard" element={portal(<h1>Dashboard page</h1>)} />
+            <Route path="/portal/subscriptions" element={portal(<SubscriptionsPage />)} />
             <Route path="/portal/subscriptions/new" element={portal(<h1>New subscription page</h1>)} />
+            <Route path="/portal/subscriptions/:id" element={portal(<SubscriptionDetailPage />)} />
+            <Route path="/portal/subscriptions/:id/add-products" element={portal(<h1>Add products page</h1>)} />
+            <Route path="/portal/subscriptions/:id/next-delivery/add-ons" element={portal(<SubscriptionDeliveryAddOnPage />)} />
+            <Route path="/portal/payments" element={portal(<h1>Payments page</h1>)} />
             <Route path="/portal/account" element={portal(<AccountSettingsPage />)} />
             <Route path="/portal/addresses" element={portal(<AddressesPage />)} />
           </Routes>
         </PortalSessionProvider>
       </MemoryRouter>
+      </ProductsProvider>
       </CartProvider>
     </BusinessInfoProvider>,
   );

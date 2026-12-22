@@ -130,7 +130,8 @@ const deliveryStatusConfig: Record<
   { label: string; dot: string }
 > = {
   scheduled: { label: "Scheduled", dot: "bg-blue-500" },
-  generated: { label: "Generated", dot: "bg-emerald-500" },
+  // "generated" means its order was made and paid: customers know that as confirmed.
+  generated: { label: "Confirmed", dot: "bg-emerald-500" },
   cancelled: { label: "Cancelled", dot: "bg-gray-400" },
   preparing: { label: "Preparing", dot: "bg-amber-400" },
   "out-for-delivery": { label: "Out for Delivery", dot: "bg-orange-500" },

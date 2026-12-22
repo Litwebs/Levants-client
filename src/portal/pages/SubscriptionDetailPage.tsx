@@ -526,7 +526,10 @@ const SubscriptionDetailPage: React.FC = () => {
         portalSubscriptionsApi.listDeliveries(id, { page: 1, pageSize: 10 }),
       ]);
 
-      const sub = (subRes as any)?.data?.subscription as PortalSubscription;
+      const loaded = (subRes as any)?.data?.subscription as PortalSubscription;
+      // An ending subscription has no deliveries after its protected one, so a change waiting for a
+      // later delivery will never happen: don't show it as scheduled or as a draft.
+      const sub = loaded?.isCancellationScheduled && loaded.pendingChanges ? { ...loaded, pendingChanges: null } : loaded;
       const nextCutoff =
         ((subRes as any)?.data?.cutoff as PortalSubscriptionCutoff) || null;
       const firstDeliveries =
@@ -1436,7 +1439,8 @@ const SubscriptionDetailPage: React.FC = () => {
           expectedVersion: subscription.customerVersion,
           send: payload => portalSubscriptionsApi.update(id, { ...payload, refundMethod }),
           onApplied: response => {
-            if (response.data?.subscription) setSubscription(response.data.subscription);
+            if (response.data?.subscription) setSubscription(response.data.subscription.isCancellationScheduled
+              ? { ...response.data.subscription, pendingChanges: null } : response.data.subscription);
           },
         }) : [await portalSubscriptionsApi.update(id, {
           deliveryDayPlans, changedDeliveryDays: changedDays, refundMethod, expectedVersion: subscription.customerVersion,
