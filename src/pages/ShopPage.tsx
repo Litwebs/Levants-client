@@ -312,7 +312,8 @@ const ShopPage: React.FC<ShopPageProps> = ({
       storageNotes: p.storageNotes,
       images: [
         resolveImageUrl(p.thumbnailImage),
-        ...p.galleryImages.map(resolveImageUrl),
+        // An imported or older product may have no gallery: it must not blank the page.
+        ...(p.galleryImages ?? []).map(resolveImageUrl),
       ].filter((u): u is string => Boolean(u)),
       variants: p.variants.map((v) => ({
         isSubscriptionEligible: v.isSubscriptionEligible,
