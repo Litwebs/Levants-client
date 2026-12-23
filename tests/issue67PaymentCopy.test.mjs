@@ -19,6 +19,10 @@ test("unpaid reductions explain that they issue neither refunds nor credit", () 
 test("paid additions retain the correct immediate settlement explanation", () => {
   assert.match(message("paid", false, "£6.00"), /extra £6.00 is charged to your card when you save because this delivery is already paid/);
 });
+test("paid additions warn what happens if they can't be added and the bank refuses the refund", () => {
+  assert.match(message("paid", false, "£6.00"), /If your bank refuses the refund, you'll get store credit instead/);
+  assert.doesNotMatch(message("unpaid", false, "£6.00"), /store credit instead/);
+});
 test("paid detail banner retains the refund choice explanation", () => {
   assert.match(message("paid", false), /reductions use your refund or credit choice/);
 });

@@ -87,11 +87,14 @@ describe("what the page shows", () => {
   });
 });
 
+const WARNING = /If your bank refuses the refund, nothing will change\. You can then try again or choose store credit\./;
+
 describe("pausing", () => {
   const pause = async (resumeOn: string) => {
     const { app } = await open("active");
     await app.user.click(screen.getByRole("button", { name: "Pause" }));
     const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText(WARNING)).toBeTruthy();
     const date = within(dialog).getByLabelText("Resume on");
     await app.user.clear(date);
     await app.user.type(date, resumeOn);

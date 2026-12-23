@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { canModifySubscription } from "@/portal/utils/subscriptionEditingPolicy";
 import { recurringItemPaymentMessage } from "@/portal/utils/recurringItemPaymentMessage";
+import { CARD_REFUND_WARNING } from "@/portal/utils/refundWarnings";
 import { deliveryFeesForDraft } from "@/portal/utils/subscriptionDraftPricing";
 import { needsItemRefundChoice, saveDeliveryDayItemEdits } from "@/api/subscriptionDayItemEdits";
 import { Button } from "@/components/ui/button";
@@ -2143,6 +2144,9 @@ const SubscriptionDetailPage: React.FC = () => {
                   </SelectContent>
                 </Select>
               </div>
+              {pauseRefundMethod === "refund" && (
+                <p className="text-xs text-muted-foreground">{CARD_REFUND_WARNING}</p>
+              )}
               {pauseError && (
                 <p className="text-xs text-destructive">{pauseError}</p>
               )}
@@ -2262,7 +2266,7 @@ const SubscriptionDetailPage: React.FC = () => {
               <div>
                 <div className="font-medium">Refund to my card</div>
                 <div className="text-xs text-muted-foreground">
-                  To your original payment method, where possible.
+                  To your original payment method, where possible. {CARD_REFUND_WARNING}
                 </div>
               </div>
             </Button>
@@ -2309,7 +2313,7 @@ const SubscriptionDetailPage: React.FC = () => {
               <div>
                 <div className="font-medium">Refund to my card</div>
                 <div className="text-xs text-muted-foreground">
-                  To your original payment method, where possible.
+                  To your original payment method, where possible. {CARD_REFUND_WARNING}
                 </div>
               </div>
             </Button>

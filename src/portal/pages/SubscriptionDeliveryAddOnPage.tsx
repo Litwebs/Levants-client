@@ -1,3 +1,4 @@
+import { UNUSED_PAYMENT_WARNING } from "@/portal/utils/refundWarnings";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
@@ -522,6 +523,7 @@ const SubscriptionDeliveryAddOnPage: React.FC = () => {
               <span className="block">
                 Your saved card is charged now. This one-time purchase cannot be changed or reversed.
               </span>
+              <span className="block text-xs">{UNUSED_PAYMENT_WARNING}</span>
               <span className="block rounded-lg bg-muted/60 p-3 text-foreground">
                 <span className="flex justify-between gap-4 font-medium">
                   <span>Charge now</span>
