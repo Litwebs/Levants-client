@@ -1,0 +1,900 @@
+{
+  "paid.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "orders": [
+          {
+            "_id": "6b3cbf20db3718e5ee45bc24",
+            "oneTimeDeliveryChanges": [],
+            "customer": "6b3cbf20db3718e5ee45bbfe",
+            "items": [
+              {
+                "product": "6b3cbf20db3718e5ee45bc00",
+                "variant": "6b3cbf20db3718e5ee45bc02",
+                "name": "1 litre",
+                "sku": "SKU-MILK-1L",
+                "price": 2.5,
+                "quantity": 2,
+                "subtotal": 5,
+                "isSubscriptionAddOn": false
+              }
+            ],
+            "currency": "GBP",
+            "subtotal": 5,
+            "deliveryAddress": {
+              "line1": "1 Dairy Lane",
+              "city": "Bradford",
+              "postcode": "BD1 1AA",
+              "country": "United Kingdom"
+            },
+            "deliveryDate": "2027-01-10T00:00:00.000Z",
+            "customerInstructions": "",
+            "deliveryFee": 1,
+            "total": 6,
+            "isDiscounted": false,
+            "totalBeforeDiscount": 6,
+            "discountAmount": 0,
+            "creditApplied": 0,
+            "status": "paid",
+            "deliveryStatus": "ordered",
+            "refund": {
+              "restock": false
+            },
+            "subscriptionStockItems": [],
+            "subscriptionAddOnStockItems": [],
+            "subscriptionStockToRestore": [],
+            "goodwillRefundMinor": 0,
+            "orderType": "one_time",
+            "subscription": null,
+            "portalDeliveryStatus": null,
+            "paymentAllocations": [],
+            "refunds": [],
+            "orderId": "ORD-20270105-3ZFI8X",
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "stripeCheckoutSessionId": "cs_test_1",
+            "stripePaymentIntentId": "pi_2",
+            "paidAt": "2027-01-05T10:00:00.000Z",
+            "metadata": {}
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1
+        }
+      }
+    }
+  },
+  "paid.order": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "order": {
+          "_id": "6b3cbf20db3718e5ee45bc24",
+          "oneTimeDeliveryChanges": [],
+          "customer": "6b3cbf20db3718e5ee45bbfe",
+          "items": [
+            {
+              "product": "6b3cbf20db3718e5ee45bc00",
+              "variant": "6b3cbf20db3718e5ee45bc02",
+              "name": "1 litre",
+              "sku": "SKU-MILK-1L",
+              "price": 2.5,
+              "quantity": 2,
+              "subtotal": 5,
+              "isSubscriptionAddOn": false
+            }
+          ],
+          "currency": "GBP",
+          "subtotal": 5,
+          "deliveryAddress": {
+            "line1": "1 Dairy Lane",
+            "city": "Bradford",
+            "postcode": "BD1 1AA",
+            "country": "United Kingdom"
+          },
+          "deliveryDate": "2027-01-10T00:00:00.000Z",
+          "customerInstructions": "",
+          "deliveryFee": 1,
+          "total": 6,
+          "isDiscounted": false,
+          "totalBeforeDiscount": 6,
+          "discountAmount": 0,
+          "creditApplied": 0,
+          "status": "paid",
+          "deliveryStatus": "ordered",
+          "refund": {
+            "restock": false
+          },
+          "subscriptionStockItems": [],
+          "subscriptionAddOnStockItems": [],
+          "subscriptionStockToRestore": [],
+          "goodwillRefundMinor": 0,
+          "orderType": "one_time",
+          "subscription": null,
+          "portalDeliveryStatus": null,
+          "paymentAllocations": [],
+          "refunds": [],
+          "orderId": "ORD-20270105-3ZFI8X",
+          "createdAt": "2027-01-05T10:00:00.000Z",
+          "updatedAt": "2027-01-05T10:00:00.000Z",
+          "stripeCheckoutSessionId": "cs_test_1",
+          "stripePaymentIntentId": "pi_2",
+          "paidAt": "2027-01-05T10:00:00.000Z",
+          "metadata": {},
+          "customerDetails": {
+            "firstName": "Casey",
+            "lastName": "Customer",
+            "email": "casey@example.com",
+            "phone": null
+          },
+          "deliveryChangeAllowed": true,
+          "deliveryChangeCutoffAt": "2027-01-08T22:00:00.000Z"
+        }
+      }
+    }
+  },
+  "addresses": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "addresses": [
+          {
+            "label": "Home",
+            "fullName": "Casey Customer",
+            "phone": "07700900123",
+            "line1": "1 Dairy Lane",
+            "line2": null,
+            "city": "Bradford",
+            "postcode": "BD1 1AA",
+            "country": "United Kingdom",
+            "deliveryInstructions": null,
+            "isDefault": true,
+            "_id": "6b3cbf20db3718e5ee45bc18",
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "id": "6b3cbf20db3718e5ee45bc18"
+          },
+          {
+            "label": "Work",
+            "fullName": "Casey Customer",
+            "phone": "07700900123",
+            "line1": "2 Office Street",
+            "line2": null,
+            "city": "Bradford",
+            "postcode": "BD1 1AA",
+            "country": "United Kingdom",
+            "deliveryInstructions": null,
+            "isDefault": false,
+            "_id": "6b3cbf20db3718e5ee45bc19",
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "id": "6b3cbf20db3718e5ee45bc19"
+          }
+        ]
+      }
+    }
+  },
+  "delivery.changed": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Delivery details updated",
+      "data": {
+        "order": {
+          "_id": "6b3cbf20db3718e5ee45bc24",
+          "oneTimeDeliveryChanges": [],
+          "customer": "6b3cbf20db3718e5ee45bbfe",
+          "items": [
+            {
+              "product": "6b3cbf20db3718e5ee45bc00",
+              "variant": "6b3cbf20db3718e5ee45bc02",
+              "name": "1 litre",
+              "sku": "SKU-MILK-1L",
+              "price": 2.5,
+              "quantity": 2,
+              "subtotal": 5,
+              "isSubscriptionAddOn": false
+            }
+          ],
+          "currency": "GBP",
+          "subtotal": 5,
+          "deliveryAddress": {
+            "line1": "2 Office Street",
+            "line2": null,
+            "city": "Bradford",
+            "postcode": "BD1 1AA",
+            "country": "United Kingdom"
+          },
+          "deliveryDate": "2027-01-10T00:00:00.000Z",
+          "customerInstructions": "",
+          "deliveryFee": 1,
+          "total": 6,
+          "isDiscounted": false,
+          "totalBeforeDiscount": 6,
+          "discountAmount": 0,
+          "creditApplied": 0,
+          "status": "paid",
+          "deliveryStatus": "ordered",
+          "refund": {
+            "restock": false
+          },
+          "subscriptionStockItems": [],
+          "subscriptionAddOnStockItems": [],
+          "subscriptionStockToRestore": [],
+          "goodwillRefundMinor": 0,
+          "orderType": "one_time",
+          "subscription": null,
+          "portalDeliveryStatus": null,
+          "paymentAllocations": [],
+          "refunds": [],
+          "orderId": "ORD-20270105-3ZFI8X",
+          "createdAt": "2027-01-05T10:00:00.000Z",
+          "updatedAt": "2027-01-05T10:00:00.000Z",
+          "stripeCheckoutSessionId": "cs_test_1",
+          "stripePaymentIntentId": "pi_2",
+          "paidAt": "2027-01-05T10:00:00.000Z",
+          "metadata": {},
+          "customerDetails": {
+            "firstName": "Casey",
+            "lastName": "Customer",
+            "email": "casey@example.com",
+            "phone": null
+          },
+          "deliveryChangeAllowed": true,
+          "deliveryChangeCutoffAt": "2027-01-08T22:00:00.000Z"
+        }
+      }
+    }
+  },
+  "receipt": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "receiptUrl": "/api/portal/orders/6b3cbf20db3718e5ee45bc24/receipt/custom"
+      }
+    }
+  },
+  "delivery.tooLate": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "The cut-off for this order has passed",
+      "data": null
+    }
+  },
+  "mixedRefunded.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "orders": [
+          {
+            "_id": "6b3cbf20db3718e5ee45bc9b",
+            "oneTimeDeliveryChanges": [],
+            "customer": "6b3cbf20db3718e5ee45bc77",
+            "items": [
+              {
+                "product": "6b3cbf20db3718e5ee45bc79",
+                "variant": "6b3cbf20db3718e5ee45bc7b",
+                "name": "1 litre",
+                "sku": "SKU-MILK-1L",
+                "price": 2.5,
+                "quantity": 2,
+                "subtotal": 5,
+                "isSubscriptionAddOn": false
+              }
+            ],
+            "currency": "GBP",
+            "subtotal": 5,
+            "deliveryAddress": {
+              "line1": "1 Dairy Lane",
+              "city": "Bradford",
+              "postcode": "BD1 1AA",
+              "country": "United Kingdom"
+            },
+            "deliveryDate": null,
+            "customerInstructions": "",
+            "deliveryFee": 1,
+            "total": 6,
+            "isDiscounted": false,
+            "totalBeforeDiscount": 6,
+            "discountAmount": 0,
+            "creditApplied": 200,
+            "status": "refunded",
+            "deliveryStatus": "ordered",
+            "refund": {
+              "refundedAt": "2027-01-05T10:00:00.000Z",
+              "reason": null,
+              "restock": false,
+              "stripeRefundId": "re_4"
+            },
+            "subscriptionStockItems": [],
+            "subscriptionAddOnStockItems": [],
+            "subscriptionStockToRestore": [],
+            "goodwillRefundMinor": 0,
+            "orderType": "one_time",
+            "subscription": null,
+            "portalDeliveryStatus": null,
+            "paymentAllocations": [],
+            "refunds": [
+              {
+                "stripeRefundId": "re_4",
+                "paymentIntentId": "pi_3",
+                "currency": "GBP",
+                "amount": 4,
+                "amountMinor": 400,
+                "status": "succeeded",
+                "refundedAt": "2027-01-05T10:00:00.000Z",
+                "reason": null,
+                "restock": false,
+                "createdAt": "2027-01-05T10:00:00.000Z"
+              }
+            ],
+            "orderId": "ORD-20270105-Y5B5Z2",
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "metadata": {
+              "creditReturnedMinor": 200,
+              "creditReturnedAt": "2027-01-05T10:00:00.000Z"
+            },
+            "stripeCheckoutSessionId": "cs_test_2",
+            "stripePaymentIntentId": "pi_3",
+            "paidAt": "2027-01-05T10:00:00.000Z"
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1
+        }
+      }
+    }
+  },
+  "mixedRefunded.order": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "order": {
+          "_id": "6b3cbf20db3718e5ee45bc9b",
+          "oneTimeDeliveryChanges": [],
+          "customer": "6b3cbf20db3718e5ee45bc77",
+          "items": [
+            {
+              "product": "6b3cbf20db3718e5ee45bc79",
+              "variant": "6b3cbf20db3718e5ee45bc7b",
+              "name": "1 litre",
+              "sku": "SKU-MILK-1L",
+              "price": 2.5,
+              "quantity": 2,
+              "subtotal": 5,
+              "isSubscriptionAddOn": false
+            }
+          ],
+          "currency": "GBP",
+          "subtotal": 5,
+          "deliveryAddress": {
+            "line1": "1 Dairy Lane",
+            "city": "Bradford",
+            "postcode": "BD1 1AA",
+            "country": "United Kingdom"
+          },
+          "deliveryDate": null,
+          "customerInstructions": "",
+          "deliveryFee": 1,
+          "total": 6,
+          "isDiscounted": false,
+          "totalBeforeDiscount": 6,
+          "discountAmount": 0,
+          "creditApplied": 200,
+          "status": "refunded",
+          "deliveryStatus": "ordered",
+          "refund": {
+            "refundedAt": "2027-01-05T10:00:00.000Z",
+            "reason": null,
+            "restock": false,
+            "stripeRefundId": "re_4"
+          },
+          "subscriptionStockItems": [],
+          "subscriptionAddOnStockItems": [],
+          "subscriptionStockToRestore": [],
+          "goodwillRefundMinor": 0,
+          "orderType": "one_time",
+          "subscription": null,
+          "portalDeliveryStatus": null,
+          "paymentAllocations": [],
+          "refunds": [
+            {
+              "stripeRefundId": "re_4",
+              "paymentIntentId": "pi_3",
+              "currency": "GBP",
+              "amount": 4,
+              "amountMinor": 400,
+              "status": "succeeded",
+              "refundedAt": "2027-01-05T10:00:00.000Z",
+              "reason": null,
+              "restock": false,
+              "createdAt": "2027-01-05T10:00:00.000Z"
+            }
+          ],
+          "orderId": "ORD-20270105-Y5B5Z2",
+          "createdAt": "2027-01-05T10:00:00.000Z",
+          "updatedAt": "2027-01-05T10:00:00.000Z",
+          "metadata": {
+            "creditReturnedMinor": 200,
+            "creditReturnedAt": "2027-01-05T10:00:00.000Z"
+          },
+          "stripeCheckoutSessionId": "cs_test_2",
+          "stripePaymentIntentId": "pi_3",
+          "paidAt": "2027-01-05T10:00:00.000Z",
+          "customerDetails": {
+            "firstName": "Casey",
+            "lastName": "Customer",
+            "email": "casey@example.com",
+            "phone": null
+          },
+          "deliveryChangeAllowed": false,
+          "deliveryChangeCutoffAt": null
+        }
+      }
+    }
+  },
+  "credit.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "orders": [
+          {
+            "_id": "6b3cbf20db3718e5ee45bcf5",
+            "oneTimeDeliveryChanges": [],
+            "customer": "6b3cbf20db3718e5ee45bcdb",
+            "items": [
+              {
+                "product": "6b3cbf20db3718e5ee45bcdd",
+                "variant": "6b3cbf20db3718e5ee45bcdf",
+                "name": "1 litre",
+                "sku": "SKU-MILK-1L",
+                "price": 2.5,
+                "quantity": 2,
+                "subtotal": 5,
+                "isSubscriptionAddOn": false
+              }
+            ],
+            "currency": "GBP",
+            "subtotal": 5,
+            "deliveryAddress": {
+              "line1": "1 Dairy Lane",
+              "city": "Bradford",
+              "postcode": "BD1 1AA",
+              "country": "United Kingdom"
+            },
+            "deliveryDate": null,
+            "customerInstructions": "",
+            "deliveryFee": 1,
+            "total": 6,
+            "isDiscounted": false,
+            "totalBeforeDiscount": 6,
+            "discountAmount": 0,
+            "creditApplied": 600,
+            "status": "paid",
+            "deliveryStatus": "ordered",
+            "refund": {
+              "restock": false
+            },
+            "subscriptionStockItems": [],
+            "subscriptionAddOnStockItems": [],
+            "subscriptionStockToRestore": [],
+            "goodwillRefundMinor": 0,
+            "orderType": "one_time",
+            "subscription": null,
+            "portalDeliveryStatus": null,
+            "paymentAllocations": [],
+            "refunds": [],
+            "orderId": "ORD-20270105-50E6NA",
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "paidAt": "2027-01-05T10:00:00.000Z",
+            "metadata": {}
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1
+        }
+      }
+    }
+  },
+  "credit.order": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "order": {
+          "_id": "6b3cbf20db3718e5ee45bcf5",
+          "oneTimeDeliveryChanges": [],
+          "customer": "6b3cbf20db3718e5ee45bcdb",
+          "items": [
+            {
+              "product": "6b3cbf20db3718e5ee45bcdd",
+              "variant": "6b3cbf20db3718e5ee45bcdf",
+              "name": "1 litre",
+              "sku": "SKU-MILK-1L",
+              "price": 2.5,
+              "quantity": 2,
+              "subtotal": 5,
+              "isSubscriptionAddOn": false
+            }
+          ],
+          "currency": "GBP",
+          "subtotal": 5,
+          "deliveryAddress": {
+            "line1": "1 Dairy Lane",
+            "city": "Bradford",
+            "postcode": "BD1 1AA",
+            "country": "United Kingdom"
+          },
+          "deliveryDate": null,
+          "customerInstructions": "",
+          "deliveryFee": 1,
+          "total": 6,
+          "isDiscounted": false,
+          "totalBeforeDiscount": 6,
+          "discountAmount": 0,
+          "creditApplied": 600,
+          "status": "paid",
+          "deliveryStatus": "ordered",
+          "refund": {
+            "restock": false
+          },
+          "subscriptionStockItems": [],
+          "subscriptionAddOnStockItems": [],
+          "subscriptionStockToRestore": [],
+          "goodwillRefundMinor": 0,
+          "orderType": "one_time",
+          "subscription": null,
+          "portalDeliveryStatus": null,
+          "paymentAllocations": [],
+          "refunds": [],
+          "orderId": "ORD-20270105-50E6NA",
+          "createdAt": "2027-01-05T10:00:00.000Z",
+          "updatedAt": "2027-01-05T10:00:00.000Z",
+          "paidAt": "2027-01-05T10:00:00.000Z",
+          "metadata": {},
+          "customerDetails": {
+            "firstName": "Casey",
+            "lastName": "Customer",
+            "email": "casey@example.com",
+            "phone": null
+          },
+          "deliveryChangeAllowed": false,
+          "deliveryChangeCutoffAt": null
+        }
+      }
+    }
+  },
+  "creditRefunded.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "orders": [
+          {
+            "_id": "6b3cbf20db3718e5ee45bcf5",
+            "oneTimeDeliveryChanges": [],
+            "customer": "6b3cbf20db3718e5ee45bcdb",
+            "items": [
+              {
+                "product": "6b3cbf20db3718e5ee45bcdd",
+                "variant": "6b3cbf20db3718e5ee45bcdf",
+                "name": "1 litre",
+                "sku": "SKU-MILK-1L",
+                "price": 2.5,
+                "quantity": 2,
+                "subtotal": 5,
+                "isSubscriptionAddOn": false
+              }
+            ],
+            "currency": "GBP",
+            "subtotal": 5,
+            "deliveryAddress": {
+              "line1": "1 Dairy Lane",
+              "city": "Bradford",
+              "postcode": "BD1 1AA",
+              "country": "United Kingdom"
+            },
+            "deliveryDate": null,
+            "customerInstructions": "",
+            "deliveryFee": 1,
+            "total": 6,
+            "isDiscounted": false,
+            "totalBeforeDiscount": 6,
+            "discountAmount": 0,
+            "creditApplied": 600,
+            "status": "refunded",
+            "deliveryStatus": "ordered",
+            "refund": {
+              "refundedAt": "2027-01-05T10:00:00.000Z",
+              "reason": null,
+              "restock": false
+            },
+            "subscriptionStockItems": [],
+            "subscriptionAddOnStockItems": [],
+            "subscriptionStockToRestore": [],
+            "goodwillRefundMinor": 0,
+            "orderType": "one_time",
+            "subscription": null,
+            "portalDeliveryStatus": null,
+            "paymentAllocations": [],
+            "refunds": [],
+            "orderId": "ORD-20270105-50E6NA",
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "paidAt": "2027-01-05T10:00:00.000Z",
+            "metadata": {
+              "creditReturnedMinor": 600,
+              "creditReturnedAt": "2027-01-05T10:00:00.000Z"
+            }
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1
+        }
+      }
+    }
+  },
+  "creditRefunded.order": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "order": {
+          "_id": "6b3cbf20db3718e5ee45bcf5",
+          "oneTimeDeliveryChanges": [],
+          "customer": "6b3cbf20db3718e5ee45bcdb",
+          "items": [
+            {
+              "product": "6b3cbf20db3718e5ee45bcdd",
+              "variant": "6b3cbf20db3718e5ee45bcdf",
+              "name": "1 litre",
+              "sku": "SKU-MILK-1L",
+              "price": 2.5,
+              "quantity": 2,
+              "subtotal": 5,
+              "isSubscriptionAddOn": false
+            }
+          ],
+          "currency": "GBP",
+          "subtotal": 5,
+          "deliveryAddress": {
+            "line1": "1 Dairy Lane",
+            "city": "Bradford",
+            "postcode": "BD1 1AA",
+            "country": "United Kingdom"
+          },
+          "deliveryDate": null,
+          "customerInstructions": "",
+          "deliveryFee": 1,
+          "total": 6,
+          "isDiscounted": false,
+          "totalBeforeDiscount": 6,
+          "discountAmount": 0,
+          "creditApplied": 600,
+          "status": "refunded",
+          "deliveryStatus": "ordered",
+          "refund": {
+            "refundedAt": "2027-01-05T10:00:00.000Z",
+            "reason": null,
+            "restock": false
+          },
+          "subscriptionStockItems": [],
+          "subscriptionAddOnStockItems": [],
+          "subscriptionStockToRestore": [],
+          "goodwillRefundMinor": 0,
+          "orderType": "one_time",
+          "subscription": null,
+          "portalDeliveryStatus": null,
+          "paymentAllocations": [],
+          "refunds": [],
+          "orderId": "ORD-20270105-50E6NA",
+          "createdAt": "2027-01-05T10:00:00.000Z",
+          "updatedAt": "2027-01-05T10:00:00.000Z",
+          "paidAt": "2027-01-05T10:00:00.000Z",
+          "metadata": {
+            "creditReturnedMinor": 600,
+            "creditReturnedAt": "2027-01-05T10:00:00.000Z"
+          },
+          "customerDetails": {
+            "firstName": "Casey",
+            "lastName": "Customer",
+            "email": "casey@example.com",
+            "phone": null
+          },
+          "deliveryChangeAllowed": false,
+          "deliveryChangeCutoffAt": null
+        }
+      }
+    }
+  },
+  "product": {
+    "status": 200,
+    "body": {
+      "data": {
+        "productId": "6b3cbf20db3718e5ee45bd3a",
+        "variantId": "6b3cbf20db3718e5ee45bd3c"
+      }
+    }
+  },
+  "quote": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "subtotal": 5,
+        "total": 6,
+        "discountAmount": 0,
+        "deliveryFee": 1,
+        "items": [
+          {
+            "variantId": "6b3cbf20db3718e5ee45bd3c",
+            "price": 2.5
+          }
+        ],
+        "campaign": null
+      }
+    }
+  },
+  "postcode.yes": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "postcode": "BD1 1AA",
+        "normalized": "BD11AA",
+        "formatted": "BD1 1AA",
+        "outwardCode": "BD1",
+        "deliverable": true,
+        "matchedOutwardCode": "BD1"
+      }
+    }
+  },
+  "postcode.no": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "postcode": "SW1A 1AA",
+        "normalized": "SW1A1AA",
+        "formatted": "SW1A 1AA",
+        "outwardCode": "SW1A",
+        "deliverable": false,
+        "matchedOutwardCode": null
+      }
+    }
+  },
+  "guest": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "customer": {
+          "_id": "6b3cbf20db3718e5ee45bd57",
+          "email": "alex@example.com",
+          "firstName": "Alex",
+          "lastName": "Guest",
+          "phone": null,
+          "addresses": [
+            {
+              "line1": "1 Dairy Lane",
+              "city": "Bradford",
+              "postcode": "BD1 1AA",
+              "country": "UNITED KINGDOM",
+              "isDefault": true
+            }
+          ],
+          "address": {
+            "line1": "1 Dairy Lane",
+            "city": "Bradford",
+            "postcode": "BD1 1AA",
+            "country": "UNITED KINGDOM",
+            "isDefault": true
+          }
+        }
+      }
+    }
+  },
+  "guest.checkout": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "orderId": "6b3cbf20db3718e5ee45bd5f",
+        "checkoutUrl": "https://checkout.stripe.com/c/pay/cs_test_1"
+      }
+    }
+  },
+  "checkout": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Checkout created",
+      "data": {
+        "orderId": "6b3cbf20db3718e5ee45bd6d",
+        "checkoutUrl": "https://checkout.stripe.com/c/pay/cs_test_2"
+      }
+    }
+  },
+  "checkout.credit": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Checkout created",
+      "data": {
+        "orderId": "6b3cbf20db3718e5ee45bd7e",
+        "checkoutUrl": null,
+        "paidWithCredit": true
+      }
+    }
+  },
+  "checkout.short": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Some items no longer have enough stock. Review your basket to continue.",
+      "data": {
+        "shortages": [
+          {
+            "variantId": "6b3cbf20db3718e5ee45bd3c",
+            "productId": "6b3cbf20db3718e5ee45bd3a",
+            "productName": "Milk",
+            "variantName": "1 litre",
+            "requested": 99,
+            "available": 16
+          }
+        ]
+      },
+      "error": {
+        "code": "INSUFFICIENT_STOCK"
+      }
+    }
+  },
+  "checkout.priceChanged": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Your basket pricing has changed. Review the updated total and try again.",
+      "data": null
+    }
+  },
+  "confirm.notYet": {
+    "status": 409,
+    "body": {
+      "success": false,
+      "message": "Payment is not complete",
+      "data": null
+    }
+  },
+  "confirm.paid": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Order confirmed",
+      "data": {
+        "orderId": "6b3cbf20db3718e5ee45bdb6",
+        "orderNumber": "ORD-20270105-35S2UX",
+        "status": "paid",
+        "paidAt": "2027-01-05T10:00:00.000Z"
+      }
+    }
+  }
+}

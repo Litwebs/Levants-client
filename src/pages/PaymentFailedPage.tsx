@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useCart } from '@/context/CartContext';
 import { XCircle, ArrowRight, ShoppingBag } from 'lucide-react';
 
 const PaymentFailedPage: React.FC = () => {
+  const { openCart } = useCart();
   return (
     <div className="min-h-screen bg-background">
       <div className="container-custom py-16 lg:py-24">
@@ -45,7 +47,7 @@ const PaymentFailedPage: React.FC = () => {
               Try Again
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/cart" className="btn-outline checkout-button-md">
+            <Link to="/shop" onClick={openCart} className="btn-outline checkout-button-md">
               <ShoppingBag className="w-4 h-4" />
               Back to Cart
             </Link>

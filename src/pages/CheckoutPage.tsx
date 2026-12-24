@@ -51,6 +51,13 @@ const CheckoutPage: React.FC = () => {
   const [stockShortages, setStockShortages] = useState<StockShortage[]>([]);
   useEffect(() => { setStockShortages([]); }, [items, deals]);
   const placingOrder = useRef(false);
+  // On the way to Stripe: this page stays up for a moment, and must not take the order twice.
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    const back = () => setLeaving(false);
+    window.addEventListener("pageshow", back);
+    return () => window.removeEventListener("pageshow", back);
+  }, []);
   const {
     customer,
     createGuestCustomer,
@@ -316,7 +323,7 @@ const CheckoutPage: React.FC = () => {
   };
 
   const handlePlaceOrder = async () => {
-    if (placingOrder.current) return;
+    if (placingOrder.current || leaving) return;
     placingOrder.current = true;
     setStockShortages([]);
     setCheckingOffers(true);
@@ -454,6 +461,7 @@ const CheckoutPage: React.FC = () => {
 
       if (result?.checkoutUrl) {
         // Redirect to Stripe Checkout
+        setLeaving(true);
         window.location.href = result.checkoutUrl;
       } else {
         toast.error("Failed to create order. Please try again.");
@@ -971,9 +979,9 @@ const CheckoutPage: React.FC = () => {
                 <Button type="button"
                   onClick={handlePlaceOrder}
                   size="default"
-                  disabled={loading || portalCheckoutLoading || checkingPostcode || checkingOffers || pricingLoading || !!pricingError}
+                  disabled={loading || portalCheckoutLoading || checkingPostcode || checkingOffers || leaving || pricingLoading || !!pricingError}
                 >
-                  {loading || portalCheckoutLoading || checkingOffers ? (
+                  {loading || portalCheckoutLoading || checkingOffers || leaving ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
                       {checkingOffers ? "Checking offers…" : "Processing…"}

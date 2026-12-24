@@ -74,13 +74,14 @@ const getRefundSummary = (order: PortalOrder) => {
       ? Number(refund.amount ?? Number(refund.amountMinor || 0) / 100) : 0),
     0,
   );
+  const creditReturned = Number(order.metadata?.creditReturnedMinor || 0) / 100;
   const refunded =
-    refundedFromEntries > 0
+    refundedFromEntries > 0 || creditReturned > 0
       ? refundedFromEntries
       : order.orderType !== "subscription_generated" && order.refund?.refundedAt
         ? Number(order.amountPaid ?? order.total ?? 0)
         : 0;
-  return { refunded };
+  return { refunded, creditReturned };
 };
 
 const formatStatusLabel = (status?: string) => {
@@ -130,7 +131,7 @@ const formatDeliveryAddress = (order: PortalOrder) => {
 };
 
 const canDownloadReceipt = (order: PortalOrder) =>
-  Boolean(order.stripePaymentIntentId || order.stripeCheckoutSessionId);
+  Boolean(order.stripePaymentIntentId || order.stripeCheckoutSessionId || order.paidAt);
 
 const OrdersPage: React.FC = () => {
   const [orders, setOrders] = useState<PortalOrder[]>([]);
@@ -341,12 +342,12 @@ const OrdersPage: React.FC = () => {
 
                 {(() => {
                   const summary = getRefundSummary(order);
-                  if (summary.refunded <= 0) return null;
-                  return (
-                    <p className="text-xs text-muted-foreground mb-3">
-                      Card refunds to date {formatMoney(summary.refunded, order.currency || "GBP")}
-                    </p>
-                  );
+                  const parts = [
+                    summary.refunded > 0 && `Card refunds to date ${formatMoney(summary.refunded, order.currency || "GBP")}`,
+                    summary.creditReturned > 0 && `Store credit returned ${formatMoney(summary.creditReturned, order.currency || "GBP")}`,
+                  ].filter(Boolean);
+                  if (!parts.length) return null;
+                  return <p className="text-xs text-muted-foreground mb-3">{parts.join(" · ")}</p>;
                 })()}
 
                 <p className="text-xs text-muted-foreground mb-3">

@@ -28,6 +28,13 @@ import AddressesPage from "@/portal/pages/AddressesPage";
 import SubscriptionsPage from "@/portal/pages/SubscriptionsPage";
 import SubscriptionDetailPage from "@/portal/pages/SubscriptionDetailPage";
 import SubscriptionDeliveryAddOnPage from "@/portal/pages/SubscriptionDeliveryAddOnPage";
+import OrdersPage from "@/portal/pages/OrdersPage";
+import OrderDetailPage from "@/portal/pages/OrderDetailPage";
+import CheckoutPage from "@/pages/CheckoutPage";
+import PaymentSuccessPage from "@/pages/PaymentSuccessPage";
+import PaymentFailedPage from "@/pages/PaymentFailedPage";
+import CartDrawer from "@/components/cart/CartDrawer";
+import { OrdersProvider } from "@/context/Orders/OrdersContext";
 import { api, fail, ok } from "./fakeApi";
 
 // The account shell measures the site header; real browsers have ResizeObserver, the test browser doesn't.
@@ -79,8 +86,12 @@ const portal = (page: ReactNode) => (
   </RequirePortalAuth>
 );
 
-export const renderStore = (startAt: string) => {
+/** `basket` is what the shopper has already added (as the shop saves it). */
+export const renderStore = (startAt: string, { basket, remembered }: { basket?: unknown; remembered?: boolean } = {}) => {
   window.localStorage.clear();
+  // This browser has signed in before (the shop remembers that between visits).
+  if (remembered) window.localStorage.setItem("portal-authenticated", "true");
+  if (basket) window.localStorage.setItem("levants-dairy-cart", JSON.stringify(basket));
   const user = userEvent.setup();
   const view = render(
     <BusinessInfoProvider>
@@ -104,6 +115,12 @@ export const renderStore = (startAt: string) => {
             <Route path="/portal/subscriptions/:id/add-products" element={portal(<h1>Add products page</h1>)} />
             <Route path="/portal/subscriptions/:id/next-delivery/add-ons" element={portal(<SubscriptionDeliveryAddOnPage />)} />
             <Route path="/portal/payments" element={portal(<h1>Payments page</h1>)} />
+            <Route path="/portal/orders" element={portal(<OrdersPage />)} />
+            <Route path="/portal/orders/:id" element={portal(<OrderDetailPage />)} />
+            <Route path="/checkout" element={<OrdersProvider><CheckoutPage /></OrdersProvider>} />
+            <Route path="/checkout/success" element={<PaymentSuccessPage />} />
+            <Route path="/checkout/cancel" element={<PaymentFailedPage />} />
+            <Route path="/shop" element={<><h1>Shop page</h1><CartDrawer /></>} />
             <Route path="/portal/account" element={portal(<AccountSettingsPage />)} />
             <Route path="/portal/addresses" element={portal(<AddressesPage />)} />
           </Routes>

@@ -38,6 +38,7 @@
  "GET /api/portal/orders/:orderId",
  "POST /api/portal/orders/:orderId/cancel",
  "PATCH /api/portal/orders/:orderId/delivery",
+ "GET /api/portal/orders/:orderId/delivery-proof",
  "GET /api/portal/orders/:orderId/receipt",
  "GET /api/portal/orders/:orderId/receipt-url",
  "GET /api/portal/orders/:orderId/receipt/custom",

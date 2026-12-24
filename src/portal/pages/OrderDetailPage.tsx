@@ -156,7 +156,7 @@ const formatAddress = (order: PortalOrder) => {
 };
 
 const canDownloadReceipt = (order: PortalOrder) =>
-  Boolean(order.stripePaymentIntentId || order.stripeCheckoutSessionId);
+  Boolean(order.stripePaymentIntentId || order.stripeCheckoutSessionId || order.paidAt);
 
 const OrderDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -254,7 +254,7 @@ const OrderDetailPage: React.FC = () => {
     );
   }
 
-  if (!order || error) {
+  if (!order) {
     return (
       <div className="max-w-2xl mx-auto">
         <div className="mb-4 p-3 bg-destructive/10 text-destructive rounded-lg text-sm">
@@ -282,9 +282,12 @@ const OrderDetailPage: React.FC = () => {
       }>)
     : [];
 
-  const deliveryProofUrl = resolveImageUrl(
-    order.metadata?.deliveryProofUrl as string | undefined,
-  );
+  // The photo is kept by our own API; older ones have a full web address.
+  const savedProofUrl = order.metadata?.deliveryProofUrl;
+  const deliveryProofUrl = savedProofUrl?.startsWith("/api/")
+    ? resolveApiUrl(savedProofUrl)
+    : resolveImageUrl(savedProofUrl);
+  const creditReturned = Number(order.metadata?.creditReturnedMinor || 0) / 100;
   const deliveryNotes = [
     order.metadata?.deliveryNotes,
     order.metadata?.deliveryNote,
@@ -314,6 +317,7 @@ const OrderDetailPage: React.FC = () => {
   const hasDeliveredAt = Boolean(deliveredAt);
   const hasPaymentDeliveryEvents = hasPaidAt || hasDeliveredAt;
   const hasRefunds =
+    creditReturned > 0 ||
     (order.refunds && order.refunds.length > 0) ||
     Boolean(
       order.refund?.refundedAt ||
@@ -404,6 +408,12 @@ const OrderDetailPage: React.FC = () => {
           </p>
         </div>
       </div>
+
+      {error && (
+        <div role="alert" className="mb-4 p-3 bg-destructive/10 text-destructive rounded-lg text-sm">
+          {error}
+        </div>
+      )}
 
       <div className="bg-card border border-border rounded-2xl p-5 mb-4 space-y-4">
         <div className="flex items-center gap-2 flex-wrap">
@@ -774,6 +784,21 @@ const OrderDetailPage: React.FC = () => {
       {hasRefunds && (
         <div className="bg-card border border-border rounded-2xl p-5 mb-4 space-y-3">
           <h3 data-tour="order-refunds" className="font-semibold text-foreground">Refunds</h3>
+          {creditReturned > 0 && (
+            <div className="rounded-lg border border-border p-3">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-medium text-foreground">
+                  {formatMoney(creditReturned, order.currency || "GBP")}
+                </p>
+                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${getRefundStatusBadgeClass("succeeded")}`}>
+                  Returned as store credit
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Refunded at: {formatDateTime(order.metadata?.creditReturnedAt)}
+              </p>
+            </div>
+          )}
           {order.refunds && order.refunds.length > 0 ? (
             <div className="space-y-2">
               {order.refunds.map((refund, idx) => (
@@ -808,7 +833,7 @@ const OrderDetailPage: React.FC = () => {
                 </div>
               ))}
             </div>
-          ) : (
+          ) : creditReturned > 0 ? null : (
             <div className="rounded-lg border border-border p-3">
               <p className="text-sm font-medium text-foreground">
                 Legacy refund record

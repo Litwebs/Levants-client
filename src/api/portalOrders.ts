@@ -80,6 +80,8 @@ export type PortalOrder = {
   metadata?: {
     deliveredAt?: string;
     deliveryProofUrl?: string;
+    creditReturnedMinor?: number;
+    creditReturnedAt?: string;
     [key: string]: unknown;
   };
   createdAt: string;
