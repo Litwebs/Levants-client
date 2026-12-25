@@ -124,7 +124,8 @@ const sharedStripeInputOptions = {
 
 const AddCardForm: React.FC<{
   clientSecret: string;
-  onSuccess: (paymentMethodId: string) => Promise<void>;
+  /** Saves the card; answers with anything the customer still needs to do. */
+  onSuccess: (paymentMethodId: string) => Promise<string | null>;
   onError: (message: string) => void;
   onRefreshSetupIntent: () => Promise<void>;
 }> = ({ clientSecret, onSuccess, onError, onRefreshSetupIntent }) => {
@@ -183,14 +184,15 @@ const AddCardForm: React.FC<{
         return;
       }
 
-      await onSuccess(paymentMethodId);
+      const stillToDo = await onSuccess(paymentMethodId);
       setBillingName("");
       cardElement.clear();
       elements.getElement(CardExpiryElement)?.clear();
       elements.getElement(CardCvcElement)?.clear();
-      void onRefreshSetupIntent();
-    } catch {
-      onError("Failed to save card. Please try again.");
+      await onRefreshSetupIntent();
+      if (stillToDo) onError(stillToDo);
+    } catch (err) {
+      onError(err instanceof ApiError ? err.message : "Failed to save card. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -357,11 +359,14 @@ const PaymentsPage: React.FC = () => {
   }, []);
 
   const handleAddStripeMethod = async (stripePaymentMethodId: string) => {
-    await portalPaymentsApi.attachPaymentMethod({
+    const first = paymentMethods.length === 0;
+    const res = await portalPaymentsApi.attachPaymentMethod({
       stripePaymentMethodId,
-      setDefault: paymentMethods.length === 0,
+      setDefault: first,
     });
     await loadPaymentMethods();
+    // Saved, but it couldn't be made the card we charge: the server's message asks them to choose it.
+    return first && res?.data?.paymentMethod?.isDefault === false ? res.message || null : null;
   };
 
   const handleRefreshSetupIntent = async () => {
@@ -476,7 +481,7 @@ const PaymentsPage: React.FC = () => {
             You have {summary.failedCount} failed payment
             {summary.failedCount > 1 ? "s" : ""}. Please update your payment
             method.{" "}
-            <button className="underline font-medium">Review history</button>
+            <button type="button" className="underline font-medium" onClick={() => document.getElementById("payment-history")?.scrollIntoView({ behavior: "smooth" })}>Review history</button>
           </AlertDescription>
         </Alert>
       )}
@@ -601,7 +606,7 @@ const PaymentsPage: React.FC = () => {
 
       {/* Payment History */}
       <div className="bg-card border border-border rounded-2xl p-5">
-        <h3 data-tour="payment-history" className="font-semibold text-foreground mb-4">Payment History</h3>
+        <h3 id="payment-history" data-tour="payment-history" className="font-semibold text-foreground mb-4">Payment History</h3>
         {loading ? (
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">

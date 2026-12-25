@@ -16,10 +16,10 @@
             "country": "United Kingdom",
             "deliveryInstructions": null,
             "isDefault": true,
-            "_id": "6b3cbf209a451575276f2155",
+            "_id": "6b3cbf206c521680135408fa",
             "createdAt": "2027-01-05T10:00:00.000Z",
             "updatedAt": "2027-01-05T10:00:00.000Z",
-            "id": "6b3cbf209a451575276f2155"
+            "id": "6b3cbf206c521680135408fa"
           },
           {
             "label": "Work",
@@ -32,10 +32,10 @@
             "country": "United Kingdom",
             "deliveryInstructions": null,
             "isDefault": false,
-            "_id": "6b3cbf209a451575276f2156",
+            "_id": "6b3cbf206c521680135408fb",
             "createdAt": "2027-01-05T10:00:00.000Z",
             "updatedAt": "2027-01-05T10:00:00.000Z",
-            "id": "6b3cbf209a451575276f2156"
+            "id": "6b3cbf206c521680135408fb"
           }
         ]
       }
@@ -47,7 +47,7 @@
       "success": true,
       "message": "Checkout created",
       "data": {
-        "orderId": "6b3cbf209a451575276f21e9",
+        "orderId": "6b3cbf206c52168013540a63",
         "checkoutUrl": "https://checkout.stripe.com/c/pay/cs_test_2"
       }
     }
@@ -58,7 +58,7 @@
       "success": true,
       "message": "Checkout created",
       "data": {
-        "orderId": "6b3cbf209a451575276f21fa",
+        "orderId": "6b3cbf206c52168013540a74",
         "checkoutUrl": null,
         "paidWithCredit": true
       }
@@ -83,8 +83,8 @@
       "data": {
         "shortages": [
           {
-            "variantId": "6b3cbf209a451575276f21b8",
-            "productId": "6b3cbf209a451575276f21b6",
+            "variantId": "6b3cbf206c52168013540a32",
+            "productId": "6b3cbf206c52168013540a30",
             "productName": "Milk",
             "variantName": "1 litre",
             "requested": 99,
@@ -114,8 +114,8 @@
       "success": true,
       "message": "Order confirmed",
       "data": {
-        "orderId": "6b3cbf209a451575276f2232",
-        "orderNumber": "ORD-20270105-WGFSJR",
+        "orderId": "6b3cbf206c52168013540aac",
+        "orderNumber": "ORD-20270105-686JJ8",
         "status": "paid",
         "paidAt": "2027-01-05T10:00:00.000Z"
       }
@@ -128,13 +128,13 @@
       "data": {
         "orders": [
           {
-            "_id": "6b3cbf209a451575276f20f8",
+            "_id": "6b3cbf206c521680135409e2",
             "oneTimeDeliveryChanges": [],
-            "customer": "6b3cbf209a451575276f20de",
+            "customer": "6b3cbf206c521680135409c8",
             "items": [
               {
-                "product": "6b3cbf209a451575276f20e0",
-                "variant": "6b3cbf209a451575276f20e2",
+                "product": "6b3cbf206c521680135409ca",
+                "variant": "6b3cbf206c521680135409cc",
                 "name": "1 litre",
                 "sku": "SKU-MILK-1L",
                 "price": 2.5,
@@ -173,7 +173,7 @@
             "portalDeliveryStatus": null,
             "paymentAllocations": [],
             "refunds": [],
-            "orderId": "ORD-20270105-K0BXUL",
+            "orderId": "ORD-20270105-01902D",
             "createdAt": "2027-01-05T10:00:00.000Z",
             "updatedAt": "2027-01-05T10:00:00.000Z",
             "paidAt": "2027-01-05T10:00:00.000Z",
@@ -194,13 +194,13 @@
       "success": true,
       "data": {
         "order": {
-          "_id": "6b3cbf209a451575276f20f8",
+          "_id": "6b3cbf206c521680135409e2",
           "oneTimeDeliveryChanges": [],
-          "customer": "6b3cbf209a451575276f20de",
+          "customer": "6b3cbf206c521680135409c8",
           "items": [
             {
-              "product": "6b3cbf209a451575276f20e0",
-              "variant": "6b3cbf209a451575276f20e2",
+              "product": "6b3cbf206c521680135409ca",
+              "variant": "6b3cbf206c521680135409cc",
               "name": "1 litre",
               "sku": "SKU-MILK-1L",
               "price": 2.5,
@@ -239,7 +239,7 @@
           "portalDeliveryStatus": null,
           "paymentAllocations": [],
           "refunds": [],
-          "orderId": "ORD-20270105-K0BXUL",
+          "orderId": "ORD-20270105-01902D",
           "createdAt": "2027-01-05T10:00:00.000Z",
           "updatedAt": "2027-01-05T10:00:00.000Z",
           "paidAt": "2027-01-05T10:00:00.000Z",
@@ -256,6 +256,54 @@
       }
     }
   },
+  "credit.payments": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "payments": [
+          {
+            "capturedAmount": 6,
+            "creditUsedAmount": 6,
+            "refundedAmount": 0,
+            "creditedAmount": 0,
+            "netAmount": 6,
+            "settledAmount": 0,
+            "_id": "order-6b3cbf206c521680135409e2",
+            "amount": 6,
+            "currency": "GBP",
+            "status": "paid",
+            "providerReference": null,
+            "paidAt": "2027-01-05T10:00:00.000Z",
+            "failedAt": null,
+            "refundedAt": null,
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "order": {
+              "_id": "6b3cbf206c521680135409e2",
+              "orderId": "ORD-20270105-01902D",
+              "status": "paid",
+              "subtotal": 5,
+              "deliveryFee": 1,
+              "total": 6,
+              "amountPaid": null,
+              "refunds": [],
+              "refund": {
+                "restock": false
+              },
+              "paymentAllocations": []
+            },
+            "subscription": null
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1
+        }
+      }
+    }
+  },
   "creditRefunded.list": {
     "status": 200,
     "body": {
@@ -263,13 +311,13 @@
       "data": {
         "orders": [
           {
-            "_id": "6b3cbf209a451575276f20f8",
+            "_id": "6b3cbf206c521680135409e2",
             "oneTimeDeliveryChanges": [],
-            "customer": "6b3cbf209a451575276f20de",
+            "customer": "6b3cbf206c521680135409c8",
             "items": [
               {
-                "product": "6b3cbf209a451575276f20e0",
-                "variant": "6b3cbf209a451575276f20e2",
+                "product": "6b3cbf206c521680135409ca",
+                "variant": "6b3cbf206c521680135409cc",
                 "name": "1 litre",
                 "sku": "SKU-MILK-1L",
                 "price": 2.5,
@@ -310,7 +358,7 @@
             "portalDeliveryStatus": null,
             "paymentAllocations": [],
             "refunds": [],
-            "orderId": "ORD-20270105-K0BXUL",
+            "orderId": "ORD-20270105-01902D",
             "createdAt": "2027-01-05T10:00:00.000Z",
             "updatedAt": "2027-01-05T10:00:00.000Z",
             "paidAt": "2027-01-05T10:00:00.000Z",
@@ -334,13 +382,13 @@
       "success": true,
       "data": {
         "order": {
-          "_id": "6b3cbf209a451575276f20f8",
+          "_id": "6b3cbf206c521680135409e2",
           "oneTimeDeliveryChanges": [],
-          "customer": "6b3cbf209a451575276f20de",
+          "customer": "6b3cbf206c521680135409c8",
           "items": [
             {
-              "product": "6b3cbf209a451575276f20e0",
-              "variant": "6b3cbf209a451575276f20e2",
+              "product": "6b3cbf206c521680135409ca",
+              "variant": "6b3cbf206c521680135409cc",
               "name": "1 litre",
               "sku": "SKU-MILK-1L",
               "price": 2.5,
@@ -381,7 +429,7 @@
           "portalDeliveryStatus": null,
           "paymentAllocations": [],
           "refunds": [],
-          "orderId": "ORD-20270105-K0BXUL",
+          "orderId": "ORD-20270105-01902D",
           "createdAt": "2027-01-05T10:00:00.000Z",
           "updatedAt": "2027-01-05T10:00:00.000Z",
           "paidAt": "2027-01-05T10:00:00.000Z",
@@ -401,6 +449,56 @@
       }
     }
   },
+  "creditRefunded.payments": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "payments": [
+          {
+            "capturedAmount": 6,
+            "creditUsedAmount": 6,
+            "refundedAmount": 0,
+            "creditedAmount": 6,
+            "netAmount": 0,
+            "settledAmount": 6,
+            "_id": "order-6b3cbf206c521680135409e2",
+            "amount": 0,
+            "currency": "GBP",
+            "status": "refunded",
+            "providerReference": null,
+            "paidAt": "2027-01-05T10:00:00.000Z",
+            "failedAt": null,
+            "refundedAt": "2027-01-05T10:00:00.000Z",
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "order": {
+              "_id": "6b3cbf206c521680135409e2",
+              "orderId": "ORD-20270105-01902D",
+              "status": "refunded",
+              "subtotal": 5,
+              "deliveryFee": 1,
+              "total": 6,
+              "amountPaid": null,
+              "refunds": [],
+              "refund": {
+                "refundedAt": "2027-01-05T10:00:00.000Z",
+                "reason": null,
+                "restock": false
+              },
+              "paymentAllocations": []
+            },
+            "subscription": null
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1
+        }
+      }
+    }
+  },
   "delivery.changed": {
     "status": 200,
     "body": {
@@ -408,13 +506,13 @@
       "message": "Delivery details updated",
       "data": {
         "order": {
-          "_id": "6b3cbf209a451575276f2161",
+          "_id": "6b3cbf206c52168013540906",
           "oneTimeDeliveryChanges": [],
-          "customer": "6b3cbf209a451575276f213b",
+          "customer": "6b3cbf206c521680135408e0",
           "items": [
             {
-              "product": "6b3cbf209a451575276f213d",
-              "variant": "6b3cbf209a451575276f213f",
+              "product": "6b3cbf206c521680135408e2",
+              "variant": "6b3cbf206c521680135408e4",
               "name": "1 litre",
               "sku": "SKU-MILK-1L",
               "price": 2.5,
@@ -454,7 +552,7 @@
           "portalDeliveryStatus": null,
           "paymentAllocations": [],
           "refunds": [],
-          "orderId": "ORD-20270105-VIO42T",
+          "orderId": "ORD-20270105-UESE4Q",
           "createdAt": "2027-01-05T10:00:00.000Z",
           "updatedAt": "2027-01-05T10:00:00.000Z",
           "stripeCheckoutSessionId": "cs_test_1",
@@ -490,7 +588,7 @@
       "success": true,
       "data": {
         "customer": {
-          "_id": "6b3cbf209a451575276f21d3",
+          "_id": "6b3cbf206c52168013540a4d",
           "email": "alex@example.com",
           "firstName": "Alex",
           "lastName": "Guest",
@@ -520,7 +618,7 @@
     "body": {
       "success": true,
       "data": {
-        "orderId": "6b3cbf209a451575276f21db",
+        "orderId": "6b3cbf206c52168013540a55",
         "checkoutUrl": "https://checkout.stripe.com/c/pay/cs_test_1"
       }
     }
@@ -532,13 +630,13 @@
       "data": {
         "orders": [
           {
-            "_id": "6b3cbf209a451575276f209e",
+            "_id": "6b3cbf206c52168013540983",
             "oneTimeDeliveryChanges": [],
-            "customer": "6b3cbf209a451575276f207a",
+            "customer": "6b3cbf206c5216801354095f",
             "items": [
               {
-                "product": "6b3cbf209a451575276f207c",
-                "variant": "6b3cbf209a451575276f207e",
+                "product": "6b3cbf206c52168013540961",
+                "variant": "6b3cbf206c52168013540963",
                 "name": "1 litre",
                 "sku": "SKU-MILK-1L",
                 "price": 2.5,
@@ -593,7 +691,7 @@
                 "createdAt": "2027-01-05T10:00:00.000Z"
               }
             ],
-            "orderId": "ORD-20270105-2FKUUK",
+            "orderId": "ORD-20270105-WUOGDL",
             "createdAt": "2027-01-05T10:00:00.000Z",
             "updatedAt": "2027-01-05T10:00:00.000Z",
             "metadata": {
@@ -619,13 +717,13 @@
       "success": true,
       "data": {
         "order": {
-          "_id": "6b3cbf209a451575276f209e",
+          "_id": "6b3cbf206c52168013540983",
           "oneTimeDeliveryChanges": [],
-          "customer": "6b3cbf209a451575276f207a",
+          "customer": "6b3cbf206c5216801354095f",
           "items": [
             {
-              "product": "6b3cbf209a451575276f207c",
-              "variant": "6b3cbf209a451575276f207e",
+              "product": "6b3cbf206c52168013540961",
+              "variant": "6b3cbf206c52168013540963",
               "name": "1 litre",
               "sku": "SKU-MILK-1L",
               "price": 2.5,
@@ -680,7 +778,7 @@
               "createdAt": "2027-01-05T10:00:00.000Z"
             }
           ],
-          "orderId": "ORD-20270105-2FKUUK",
+          "orderId": "ORD-20270105-WUOGDL",
           "createdAt": "2027-01-05T10:00:00.000Z",
           "updatedAt": "2027-01-05T10:00:00.000Z",
           "metadata": {
@@ -702,6 +800,70 @@
       }
     }
   },
+  "mixedRefunded.payments": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "payments": [
+          {
+            "capturedAmount": 6,
+            "creditUsedAmount": 2,
+            "refundedAmount": 4,
+            "creditedAmount": 2,
+            "netAmount": 0,
+            "settledAmount": 6,
+            "_id": "order-6b3cbf206c52168013540983",
+            "amount": 0,
+            "currency": "GBP",
+            "status": "refunded",
+            "providerReference": "pi_3",
+            "paidAt": "2027-01-05T10:00:00.000Z",
+            "failedAt": null,
+            "refundedAt": "2027-01-05T10:00:00.000Z",
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "order": {
+              "_id": "6b3cbf206c52168013540983",
+              "orderId": "ORD-20270105-WUOGDL",
+              "status": "refunded",
+              "subtotal": 5,
+              "deliveryFee": 1,
+              "total": 6,
+              "amountPaid": null,
+              "refunds": [
+                {
+                  "stripeRefundId": "re_4",
+                  "paymentIntentId": "pi_3",
+                  "currency": "GBP",
+                  "amount": 4,
+                  "amountMinor": 400,
+                  "status": "succeeded",
+                  "refundedAt": "2027-01-05T10:00:00.000Z",
+                  "reason": null,
+                  "restock": false,
+                  "createdAt": "2027-01-05T10:00:00.000Z"
+                }
+              ],
+              "refund": {
+                "refundedAt": "2027-01-05T10:00:00.000Z",
+                "reason": null,
+                "restock": false,
+                "stripeRefundId": "re_4"
+              },
+              "paymentAllocations": []
+            },
+            "subscription": null
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1
+        }
+      }
+    }
+  },
   "paid.list": {
     "status": 200,
     "body": {
@@ -709,13 +871,13 @@
       "data": {
         "orders": [
           {
-            "_id": "6b3cbf209a451575276f2161",
+            "_id": "6b3cbf206c52168013540906",
             "oneTimeDeliveryChanges": [],
-            "customer": "6b3cbf209a451575276f213b",
+            "customer": "6b3cbf206c521680135408e0",
             "items": [
               {
-                "product": "6b3cbf209a451575276f213d",
-                "variant": "6b3cbf209a451575276f213f",
+                "product": "6b3cbf206c521680135408e2",
+                "variant": "6b3cbf206c521680135408e4",
                 "name": "1 litre",
                 "sku": "SKU-MILK-1L",
                 "price": 2.5,
@@ -754,7 +916,7 @@
             "portalDeliveryStatus": null,
             "paymentAllocations": [],
             "refunds": [],
-            "orderId": "ORD-20270105-VIO42T",
+            "orderId": "ORD-20270105-UESE4Q",
             "createdAt": "2027-01-05T10:00:00.000Z",
             "updatedAt": "2027-01-05T10:00:00.000Z",
             "stripeCheckoutSessionId": "cs_test_1",
@@ -777,13 +939,13 @@
       "success": true,
       "data": {
         "order": {
-          "_id": "6b3cbf209a451575276f2161",
+          "_id": "6b3cbf206c52168013540906",
           "oneTimeDeliveryChanges": [],
-          "customer": "6b3cbf209a451575276f213b",
+          "customer": "6b3cbf206c521680135408e0",
           "items": [
             {
-              "product": "6b3cbf209a451575276f213d",
-              "variant": "6b3cbf209a451575276f213f",
+              "product": "6b3cbf206c521680135408e2",
+              "variant": "6b3cbf206c521680135408e4",
               "name": "1 litre",
               "sku": "SKU-MILK-1L",
               "price": 2.5,
@@ -822,7 +984,7 @@
           "portalDeliveryStatus": null,
           "paymentAllocations": [],
           "refunds": [],
-          "orderId": "ORD-20270105-VIO42T",
+          "orderId": "ORD-20270105-UESE4Q",
           "createdAt": "2027-01-05T10:00:00.000Z",
           "updatedAt": "2027-01-05T10:00:00.000Z",
           "stripeCheckoutSessionId": "cs_test_1",
@@ -837,6 +999,53 @@
           },
           "deliveryChangeAllowed": true,
           "deliveryChangeCutoffAt": "2027-01-08T22:00:00.000Z"
+        }
+      }
+    }
+  },
+  "paid.payments": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "payments": [
+          {
+            "capturedAmount": 6,
+            "refundedAmount": 0,
+            "creditedAmount": 0,
+            "netAmount": 6,
+            "settledAmount": 0,
+            "_id": "order-6b3cbf206c52168013540906",
+            "amount": 6,
+            "currency": "GBP",
+            "status": "paid",
+            "providerReference": "pi_2",
+            "paidAt": "2027-01-05T10:00:00.000Z",
+            "failedAt": null,
+            "refundedAt": null,
+            "createdAt": "2027-01-05T10:00:00.000Z",
+            "updatedAt": "2027-01-05T10:00:00.000Z",
+            "order": {
+              "_id": "6b3cbf206c52168013540906",
+              "orderId": "ORD-20270105-UESE4Q",
+              "status": "paid",
+              "subtotal": 5,
+              "deliveryFee": 1,
+              "total": 6,
+              "amountPaid": null,
+              "refunds": [],
+              "refund": {
+                "restock": false
+              },
+              "paymentAllocations": []
+            },
+            "subscription": null
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1
         }
       }
     }
@@ -873,8 +1082,8 @@
     "status": 200,
     "body": {
       "data": {
-        "productId": "6b3cbf209a451575276f21b6",
-        "variantId": "6b3cbf209a451575276f21b8"
+        "productId": "6b3cbf206c52168013540a30",
+        "variantId": "6b3cbf206c52168013540a32"
       }
     }
   },
@@ -889,7 +1098,7 @@
         "deliveryFee": 1,
         "items": [
           {
-            "variantId": "6b3cbf209a451575276f21b8",
+            "variantId": "6b3cbf206c52168013540a32",
             "price": 2.5
           }
         ],
@@ -902,7 +1111,7 @@
     "body": {
       "success": true,
       "data": {
-        "receiptUrl": "/api/portal/orders/6b3cbf209a451575276f2161/receipt/custom"
+        "receiptUrl": "/api/portal/orders/6b3cbf206c52168013540906/receipt/custom"
       }
     }
   }

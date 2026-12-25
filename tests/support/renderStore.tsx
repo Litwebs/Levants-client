@@ -28,6 +28,7 @@ import AddressesPage from "@/portal/pages/AddressesPage";
 import SubscriptionsPage from "@/portal/pages/SubscriptionsPage";
 import SubscriptionDetailPage from "@/portal/pages/SubscriptionDetailPage";
 import SubscriptionDeliveryAddOnPage from "@/portal/pages/SubscriptionDeliveryAddOnPage";
+import PaymentsPage from "@/portal/pages/PaymentsPage";
 import OrdersPage from "@/portal/pages/OrdersPage";
 import OrderDetailPage from "@/portal/pages/OrderDetailPage";
 import CheckoutPage from "@/pages/CheckoutPage";
@@ -114,7 +115,7 @@ export const renderStore = (startAt: string, { basket, remembered }: { basket?: 
             <Route path="/portal/subscriptions/:id" element={portal(<SubscriptionDetailPage />)} />
             <Route path="/portal/subscriptions/:id/add-products" element={portal(<h1>Add products page</h1>)} />
             <Route path="/portal/subscriptions/:id/next-delivery/add-ons" element={portal(<SubscriptionDeliveryAddOnPage />)} />
-            <Route path="/portal/payments" element={portal(<h1>Payments page</h1>)} />
+            <Route path="/portal/payments" element={portal(<PaymentsPage />)} />
             <Route path="/portal/orders" element={portal(<OrdersPage />)} />
             <Route path="/portal/orders/:id" element={portal(<OrderDetailPage />)} />
             <Route path="/checkout" element={<OrdersProvider><CheckoutPage /></OrdersProvider>} />

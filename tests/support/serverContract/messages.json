@@ -260,6 +260,76 @@
     "message": "Invalid or expired token"
   },
   {
+    "code": "PAYMENT_CARD_BELONGS_TO_ANOTHER",
+    "status": 400,
+    "message": "This payment method belongs to a different customer"
+  },
+  {
+    "code": "PAYMENT_CARD_CHANGE_BUSY",
+    "status": 409,
+    "message": "Another card update is in progress. Please retry shortly."
+  },
+  {
+    "code": "PAYMENT_CARD_CHANGE_NOT_CONFIRMED",
+    "status": 400,
+    "message": "We couldn't confirm this card change. Please try again."
+  },
+  {
+    "code": "PAYMENT_CARD_DEFAULT_UPDATED",
+    "status": 200,
+    "message": "Default payment method updated"
+  },
+  {
+    "code": "PAYMENT_CARD_IN_USE",
+    "status": 409,
+    "message": "This card is used by an active or paused subscription. Set another default card first."
+  },
+  {
+    "code": "PAYMENT_CARD_NOT_FOUND",
+    "status": 404,
+    "message": "Payment method not found"
+  },
+  {
+    "code": "PAYMENT_CARD_NOT_SAVED",
+    "status": 400,
+    "message": "We could not save this payment method. Please try again."
+  },
+  {
+    "code": "PAYMENT_CARD_REMOVED",
+    "status": 200,
+    "message": "Payment method removed"
+  },
+  {
+    "code": "PAYMENT_CARD_SAVED",
+    "status": 200,
+    "message": "Payment method saved"
+  },
+  {
+    "code": "PAYMENT_CARD_SAVED_NOT_DEFAULT",
+    "status": 200,
+    "message": "Your card is saved, but we couldn't make it your default yet. Please choose it as your default to use it for payments."
+  },
+  {
+    "code": "PAYMENT_CARD_SETUP_EXPIRED",
+    "status": 400,
+    "message": "Your payment setup session expired. Please enter your card again."
+  },
+  {
+    "code": "PAYMENT_CARD_SETUP_FAILED",
+    "status": 400,
+    "message": "We couldn't start adding a card. Please try again."
+  },
+  {
+    "code": "PAYMENT_CARD_UNUSABLE",
+    "status": 400,
+    "message": "This card can't be used any more. Please remove it and add it again, or choose another card."
+  },
+  {
+    "code": "PAYMENT_CARDS_NOT_CONFIGURED",
+    "status": 500,
+    "message": "Card payments aren't set up yet. Please contact support."
+  },
+  {
     "code": "INTERNAL_ERROR",
     "status": 500,
     "message": "Something went wrong, please try again later."
